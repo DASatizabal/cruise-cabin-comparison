@@ -1,7 +1,7 @@
 {
  "schema_version": 2,
- "saved_at": "2026-12-04T10:20:54Z",
- "checked_on": "2026-12-04",
+ "saved_at": "2026-12-05T10:20:58Z",
+ "checked_on": "2026-12-05",
  "source": "https://www.ncl.com/cruise-deals/cruisenext",
  "read_ok": true,
  "warnings": [],
@@ -10,11 +10,8 @@
   "title": "Limited-Time Offer: DoubleUp!",
   "name": "DoubleUp!",
   "credits": 2,
-  "text": "Book ANY stateroom on any sailing at least 90 days prior to sailing and apply TWO CruiseNext, CruiseNext Haven, CruiseNext Lite credits.*",
+  "text": "Book a Balcony and above stateroom on any sailing at least 90 days prior to sailing and apply TWO CruiseNext, CruiseNext Haven, CruiseNext Lite credits.*",
   "types": [
-   "STUDIO",
-   "INSIDE",
-   "OCEANVIEW",
    "BALCONY",
    "MINISUITE",
    "SUITE",
@@ -22,21 +19,21 @@
   ],
   "min_days": 90,
   "min_months": null,
-  "read_on": "2026-12-04",
-  "since": "2026-11-12"
+  "read_on": "2026-12-05",
+  "since": "2026-12-05"
  },
  "last_change": {
   "kind": "changed",
-  "on": "2026-11-12",
+  "on": "2026-12-05",
   "old_listed": true,
-  "old_name": "TripleUp!",
-  "old_credits": 3,
-  "old_text": "Book a Balcony and above stateroom on any sailing at least 90 days prior to sailing and apply THREE CruiseNext, CruiseNext Haven, CruiseNext Lite credits.*",
+  "old_name": "DoubleUp!",
+  "old_credits": 2,
+  "old_text": "Book ANY stateroom on any sailing at least 90 days prior to sailing and apply TWO CruiseNext, CruiseNext Haven, CruiseNext Lite credits.*",
   "new_listed": true,
   "new_name": "DoubleUp!",
   "new_credits": 2,
-  "new_text": "Book ANY stateroom on any sailing at least 90 days prior to sailing and apply TWO CruiseNext, CruiseNext Haven, CruiseNext Lite credits.*",
-  "marker": "offer-356d9e861ab8",
+  "new_text": "Book a Balcony and above stateroom on any sailing at least 90 days prior to sailing and apply TWO CruiseNext, CruiseNext Haven, CruiseNext Lite credits.*",
+  "marker": "offer-404a16bdad7c",
   "reported": true
  }
 }
