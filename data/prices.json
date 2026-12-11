@@ -1,6 +1,6 @@
 {
  "schema_version": 5,
- "saved_at": "2026-12-10T05:18:23Z",
+ "saved_at": "2026-12-11T07:20:53Z",
  "source": "NCL vacation-builder API (stateroom-types-availability and price-summary)",
  "guest_counts": [
   1,
@@ -15,14 +15,14 @@
    "child_per_day": 40.0,
    "rules": "21 and over pay the adult rate; guests 1 and 2 aged 3 to 20 pay the child rate; 2 and under are not eligible; under 21 in position 3 or later do not get it and are not charged. Includes prepaid service charges.",
    "source": "https://www.ncl.com/cruise-deals/promotion-terms",
-   "checked_at": "2026-12-10"
+   "checked_at": "2026-12-11"
   },
   "open_bar": {
    "per_day_2_to_5_nights": 32.0,
    "per_day_6_plus_nights": 28.5,
    "soda_per_day": 12.5,
    "source": "https://www.ncl.com/cruise-deals/promotion-terms",
-   "checked_at": "2026-12-10"
+   "checked_at": "2026-12-11"
   },
   "service_charge": {
    "suite_haven_per_night": 25.0,
@@ -33,7 +33,7 @@
     "HAVEN"
    ],
    "source": "https://www.ncl.com/faq/what-is-ncl-onboard-service-charge",
-   "checked_at": "2026-12-10"
+   "checked_at": "2026-12-11"
   }
  },
  "rate_warnings": [],
@@ -45,7 +45,7 @@
   ],
   "source": "https://www.ncl.com/terms#payment-deposit-schedule",
   "percent_of_fare": 10,
-  "confirmed_on": "2026-12-10",
+  "confirmed_on": "2026-12-11",
   "confirmed_by": "aura-2027-06-14 H6 at 5 guests",
   "one_guest_confirmed_on": null
  },
@@ -156,8 +156,8 @@
     "guests": 1,
     "kind": "solo",
     "category": "T1",
-    "expected": 2289,
-    "ncl_total": 2289,
+    "expected": 2059,
+    "ncl_total": 2059,
     "ok": true
    }
   ],
@@ -385,43 +385,43 @@
     ],
     "duration": 3,
     "sail_start": "2027-06-11T00:00:00",
-    "checked_at": "2026-12-10T05:16:36Z"
+    "checked_at": "2026-12-11T07:19:28Z"
    },
    "depart": "2027-06-11",
    "return": "2027-06-14",
    "nights": 3,
    "url": "https://www.ncl.com/cruises/GETAWAY3MIANPINASMIA",
    "source": "NCL vacation-builder API",
-   "saved_at": "2026-12-10",
+   "saved_at": "2026-12-11",
    "party_sizes": {
     "1": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:16:36Z",
+     "as_of": "2026-12-11T07:19:28Z",
      "why": null
     },
     "2": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:16:36Z",
+     "as_of": "2026-12-11T07:19:28Z",
      "why": null
     },
     "3": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:16:36Z",
+     "as_of": "2026-12-11T07:19:28Z",
      "why": null
     },
     "4": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:16:36Z",
+     "as_of": "2026-12-11T07:19:28Z",
      "why": null
     },
     "5": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:16:36Z",
+     "as_of": "2026-12-11T07:19:28Z",
      "why": null
     }
    },
@@ -433,14 +433,14 @@
      "soda_under_21_position_2": 37.5,
      "under_21_position_3_plus": 0,
      "source": "NCL price-summary (age test)",
-     "checked_at": "2026-12-10"
+     "checked_at": "2026-12-11"
     },
     "specialty_dining": {
      "title": "Specialty Dining - 1 Meal",
      "per_guest": 20,
      "under_13": 0,
      "source": "NCL price-summary (age test)",
-     "checked_at": "2026-12-10"
+     "checked_at": "2026-12-11"
     }
    },
    "kids_sail_free": null,
@@ -478,46 +478,46 @@
     "source": "NCL price-summary paymentOptions",
     "final_payment_due": "2027-03-28",
     "standard_deposit_per_guest": 100.0,
-    "standard_deposit_checked_at": "2026-12-10",
+    "standard_deposit_checked_at": "2026-12-11",
     "by_guests": {
      "1": {
       "deposit": 100.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 95,
-      "as_of": "2026-12-10T05:16:36Z",
+      "due_hours": 93,
+      "as_of": "2026-12-11T07:19:28Z",
       "why": null
      },
      "2": {
       "deposit": 200.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 95,
-      "as_of": "2026-12-10T05:16:36Z",
+      "due_hours": 93,
+      "as_of": "2026-12-11T07:19:28Z",
       "why": null
      },
      "3": {
       "deposit": 300.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 95,
-      "as_of": "2026-12-10T05:16:36Z",
+      "due_hours": 93,
+      "as_of": "2026-12-11T07:19:28Z",
       "why": null
      },
      "4": {
       "deposit": 400.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 95,
-      "as_of": "2026-12-10T05:16:36Z",
+      "due_hours": 93,
+      "as_of": "2026-12-11T07:19:28Z",
       "why": null
      },
      "5": {
       "deposit": 500.0,
       "deposit_type": "OCEANVIEW",
       "deposit_category": "O5",
-      "due_hours": 95,
-      "as_of": "2026-12-10T05:16:36Z",
+      "due_hours": 93,
+      "as_of": "2026-12-11T07:19:28Z",
       "why": null
      }
     },
@@ -526,8 +526,8 @@
      "deposit": 100.0,
      "deposit_type": "INSIDE",
      "deposit_category": "IT",
-     "due_hours": 95,
-     "as_of": "2026-12-10T05:16:36Z",
+     "due_hours": 93,
+     "as_of": "2026-12-11T07:19:28Z",
      "why": null
     },
     "standard_deposit_1_guest_ok": true,
@@ -539,7 +539,7 @@
     "matching": 32,
     "all_match": true,
     "ncl_fare_line": "50% Off All Cruises",
-    "as_of": "2026-12-10T05:16:36Z"
+    "as_of": "2026-12-11T07:19:28Z"
    },
    "price_summaries": [
     {
@@ -569,7 +569,7 @@
      },
      "grand_total": 644,
      "deposit": 100.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     },
@@ -600,7 +600,7 @@
      },
      "grand_total": 625,
      "deposit": 100.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-28",
      "kind": "solo"
     },
@@ -635,7 +635,7 @@
      },
      "grand_total": 910,
      "deposit": 200.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     },
@@ -674,7 +674,7 @@
      },
      "grand_total": 1325,
      "deposit": 300.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     },
@@ -717,7 +717,7 @@
      },
      "grand_total": 1740,
      "deposit": 400.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     },
@@ -764,7 +764,7 @@
      },
      "grand_total": 2465,
      "deposit": 500.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     }
@@ -2656,43 +2656,43 @@
     ],
     "duration": 5,
     "sail_start": "2027-06-14T00:00:00",
-    "checked_at": "2026-12-10T05:17:33Z"
+    "checked_at": "2026-12-11T07:20:11Z"
    },
    "depart": "2027-06-14",
    "return": "2027-06-19",
    "nights": 5,
    "url": "https://www.ncl.com/cruises/AURA5MIAPOPNPIMIA",
    "source": "NCL vacation-builder API",
-   "saved_at": "2026-12-10",
+   "saved_at": "2026-12-11",
    "party_sizes": {
     "1": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:17:33Z",
+     "as_of": "2026-12-11T07:20:11Z",
      "why": null
     },
     "2": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:17:33Z",
+     "as_of": "2026-12-11T07:20:11Z",
      "why": null
     },
     "3": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:17:33Z",
+     "as_of": "2026-12-11T07:20:11Z",
      "why": null
     },
     "4": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:17:33Z",
+     "as_of": "2026-12-11T07:20:11Z",
      "why": null
     },
     "5": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-10T05:17:33Z",
+     "as_of": "2026-12-11T07:20:11Z",
      "why": null
     }
    },
@@ -2704,14 +2704,14 @@
      "soda_under_21_position_2": 62.5,
      "under_21_position_3_plus": 0,
      "source": "NCL price-summary (age test)",
-     "checked_at": "2026-12-10"
+     "checked_at": "2026-12-11"
     },
     "specialty_dining": {
      "title": "Specialty Dining - 2 Meals",
      "per_guest": 40,
      "under_13": 0,
      "source": "NCL price-summary (age test)",
-     "checked_at": "2026-12-10"
+     "checked_at": "2026-12-11"
     }
    },
    "kids_sail_free": null,
@@ -2757,38 +2757,38 @@
     "source": "NCL price-summary paymentOptions",
     "final_payment_due": "2027-03-16",
     "standard_deposit_per_guest": 150.0,
-    "standard_deposit_checked_at": "2026-12-10",
+    "standard_deposit_checked_at": "2026-12-11",
     "by_guests": {
      "1": {
       "deposit": 150.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 95,
-      "as_of": "2026-12-10T05:17:33Z",
+      "due_hours": 93,
+      "as_of": "2026-12-11T07:20:11Z",
       "why": null
      },
      "2": {
       "deposit": 300.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 95,
-      "as_of": "2026-12-10T05:17:33Z",
+      "due_hours": 93,
+      "as_of": "2026-12-11T07:20:11Z",
       "why": null
      },
      "3": {
       "deposit": 450.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 95,
-      "as_of": "2026-12-10T05:17:33Z",
+      "due_hours": 93,
+      "as_of": "2026-12-11T07:20:11Z",
       "why": null
      },
      "4": {
       "deposit": 600.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 95,
-      "as_of": "2026-12-10T05:17:33Z",
+      "due_hours": 93,
+      "as_of": "2026-12-11T07:20:11Z",
       "why": null
      },
      "5": {
@@ -2796,7 +2796,7 @@
       "deposit_type": "HAVEN",
       "deposit_category": "H6",
       "due_hours": 23,
-      "as_of": "2026-12-10T05:17:33Z",
+      "as_of": "2026-12-11T07:20:11Z",
       "why": null
      }
     },
@@ -2805,8 +2805,8 @@
      "deposit": 150.0,
      "deposit_type": "STUDIO",
      "deposit_category": "T1",
-     "due_hours": 95,
-     "as_of": "2026-12-10T05:17:33Z",
+     "due_hours": 93,
+     "as_of": "2026-12-11T07:20:11Z",
      "why": null
     },
     "standard_deposit_1_guest_ok": true,
@@ -2817,8 +2817,8 @@
     "categories": 32,
     "matching": 32,
     "all_match": true,
-    "ncl_fare_line": "50% Off All Cruises",
-    "as_of": "2026-12-10T05:17:33Z"
+    "ncl_fare_line": "Inside",
+    "as_of": "2026-12-11T07:20:11Z"
    },
    "price_summaries": [
     {
@@ -2830,7 +2830,7 @@
      "fare_per_guest": [
       1798
      ],
-     "fare_title": "50% Off All Cruises",
+     "fare_title": "Inside",
      "taxes_per_guest": [
       160
      ],
@@ -2848,7 +2848,7 @@
      },
      "grand_total": 2158,
      "deposit": 150.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-16",
      "kind": "regular"
     },
@@ -2857,9 +2857,9 @@
      "type": "STUDIO",
      "category": "T1",
      "fare_code": "ALL4CHO",
-     "fare_total": 1929,
+     "fare_total": 1699,
      "fare_per_guest": [
-      1929
+      1699
      ],
      "fare_title": "50% Off All Cruises",
      "taxes_per_guest": [
@@ -2877,9 +2877,9 @@
        40
       ]
      },
-     "grand_total": 2289,
+     "grand_total": 2059,
      "deposit": 150.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-16",
      "kind": "solo"
     },
@@ -2914,7 +2914,7 @@
      },
      "grand_total": 2518,
      "deposit": 300.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-16",
      "kind": "regular"
     },
@@ -2953,7 +2953,7 @@
      },
      "grand_total": 3627,
      "deposit": 450.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-16",
      "kind": "regular"
     },
@@ -2996,7 +2996,7 @@
      },
      "grand_total": 4736,
      "deposit": 600.0,
-     "deposit_due_hours": 95,
+     "deposit_due_hours": 93,
      "final_payment_due": "2027-03-16",
      "kind": "regular"
     },
@@ -3064,8 +3064,8 @@
         "1": {
          "available": true,
          "sold_out": false,
-         "price_pp": 2089.0,
-         "cabin_total": 2089
+         "price_pp": 1859.0,
+         "cabin_total": 1859
         },
         "2": {
          "available": false,
@@ -3364,8 +3364,8 @@
         "1": {
          "available": true,
          "sold_out": false,
-         "price_pp": 2119.0,
-         "cabin_total": 2119
+         "price_pp": 2009.0,
+         "cabin_total": 2009
         },
         "2": {
          "available": false,
@@ -3871,9 +3871,11 @@
          "added_vs_2": 929
         },
         "4": {
-         "available": false,
+         "available": true,
          "sold_out": false,
-         "reason": "Sold out for this party size"
+         "price_pp": 1919.0,
+         "cabin_total": 7676,
+         "added_vs_2": 1858
         },
         "5": {
          "available": false,
@@ -3902,8 +3904,8 @@
         "1": {
          "available": true,
          "sold_out": false,
-         "price_pp": 3109.0,
-         "cabin_total": 3109
+         "price_pp": 3089.0,
+         "cabin_total": 3089
         },
         "2": {
          "available": false,
@@ -3998,14 +4000,14 @@
         "1": {
          "available": true,
          "sold_out": false,
-         "price_pp": 3398.0,
-         "cabin_total": 3398
+         "price_pp": 3258.0,
+         "cabin_total": 3258
         },
         "2": {
          "available": true,
          "sold_out": false,
-         "price_pp": 1779.0,
-         "cabin_total": 3558
+         "price_pp": 1709.0,
+         "cabin_total": 3418
         },
         "3": {
          "available": false,
@@ -4042,14 +4044,14 @@
         "1": {
          "available": true,
          "sold_out": false,
-         "price_pp": 3498.0,
-         "cabin_total": 3498
+         "price_pp": 3358.0,
+         "cabin_total": 3358
         },
         "2": {
          "available": true,
          "sold_out": false,
-         "price_pp": 1829.0,
-         "cabin_total": 3658
+         "price_pp": 1759.0,
+         "cabin_total": 3518
         },
         "3": {
          "available": false,
@@ -4086,14 +4088,14 @@
         "1": {
          "available": true,
          "sold_out": false,
-         "price_pp": 3698.0,
-         "cabin_total": 3698
+         "price_pp": 3458.0,
+         "cabin_total": 3458
         },
         "2": {
          "available": true,
          "sold_out": false,
-         "price_pp": 1929.0,
-         "cabin_total": 3858
+         "price_pp": 1809.0,
+         "cabin_total": 3618
         },
         "3": {
          "available": false,
@@ -4134,27 +4136,27 @@
         "1": {
          "available": true,
          "sold_out": false,
-         "price_pp": 3838.0,
-         "cabin_total": 3838
+         "price_pp": 3558.0,
+         "cabin_total": 3558
         },
         "2": {
          "available": true,
          "sold_out": false,
-         "price_pp": 1999.0,
-         "cabin_total": 3998
+         "price_pp": 1859.0,
+         "cabin_total": 3718
         },
         "3": {
          "available": true,
          "sold_out": false,
-         "price_pp": 1645.66,
-         "cabin_total": 4937,
+         "price_pp": 1552.33,
+         "cabin_total": 4657,
          "added_vs_2": 939
         },
         "4": {
          "available": true,
          "sold_out": false,
-         "price_pp": 1469.0,
-         "cabin_total": 5876,
+         "price_pp": 1399.0,
+         "cabin_total": 5596,
          "added_vs_2": 1878
         },
         "5": {
@@ -4186,27 +4188,27 @@
         "1": {
          "available": true,
          "sold_out": false,
-         "price_pp": 4458.0,
-         "cabin_total": 4458
+         "price_pp": 4018.0,
+         "cabin_total": 4018
         },
         "2": {
          "available": true,
          "sold_out": false,
-         "price_pp": 2309.0,
-         "cabin_total": 4618
+         "price_pp": 2089.0,
+         "cabin_total": 4178
         },
         "3": {
          "available": true,
          "sold_out": false,
-         "price_pp": 1852.33,
-         "cabin_total": 5557,
+         "price_pp": 1705.66,
+         "cabin_total": 5117,
          "added_vs_2": 939
         },
         "4": {
          "available": true,
          "sold_out": false,
-         "price_pp": 1624.0,
-         "cabin_total": 6496,
+         "price_pp": 1514.0,
+         "cabin_total": 6056,
          "added_vs_2": 1878
         },
         "5": {
@@ -4257,18 +4259,14 @@
          "cabin_total": 3618
         },
         "3": {
-         "available": true,
+         "available": false,
          "sold_out": false,
-         "price_pp": 1522.33,
-         "cabin_total": 4567,
-         "added_vs_2": 949
+         "reason": "Sold out for this party size"
         },
         "4": {
-         "available": true,
+         "available": false,
          "sold_out": false,
-         "price_pp": 1379.0,
-         "cabin_total": 5516,
-         "added_vs_2": 1898
+         "reason": "Sold out for this party size"
         },
         "5": {
          "available": false,
@@ -4897,9 +4895,11 @@
          "added_vs_2": 959
         },
         "4": {
-         "available": false,
+         "available": true,
          "sold_out": false,
-         "reason": "Sold out for this party size"
+         "price_pp": 5034.0,
+         "cabin_total": 20136,
+         "added_vs_2": 1918
         },
         "5": {
          "available": true,
