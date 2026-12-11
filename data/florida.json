@@ -1,36 +1,212 @@
 {
  "schema_version": 1,
- "saved_at": "2026-12-01T18:01:31Z",
+ "saved_at": "2026-12-11T14:06:43Z",
  "guests": 2,
  "source": "NCL price-summary while signed in to a Florida resident NCL account (owner's AI PC)",
- "check": "light",
- "checked_on": "2026-12-01",
+ "check": "full",
+ "checked_on": "2026-12-11",
  "sailings": {
   "getaway-2027-06-11": {
    "package_id": "24223992",
    "categories": {
+    "B1": {
+     "type": "BALCONY",
+     "website_fare_pp": 399.0,
+     "florida_fare_pp": 399.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:14Z",
+     "source": "logged-in NCL account"
+    },
+    "B4": {
+     "type": "BALCONY",
+     "website_fare_pp": 319.0,
+     "florida_fare_pp": 319.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:36Z",
+     "source": "logged-in NCL account"
+    },
+    "B6": {
+     "type": "BALCONY",
+     "website_fare_pp": 319.0,
+     "florida_fare_pp": 319.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:43Z",
+     "source": "logged-in NCL account"
+    },
+    "BA": {
+     "type": "BALCONY",
+     "website_fare_pp": 309.0,
+     "florida_fare_pp": 309.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:24Z",
+     "source": "logged-in NCL account"
+    },
+    "BB": {
+     "type": "BALCONY",
+     "website_fare_pp": 299.0,
+     "florida_fare_pp": 299.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:12Z",
+     "source": "logged-in NCL account"
+    },
     "BF": {
      "type": "BALCONY",
      "website_fare_pp": 289.0,
      "florida_fare_pp": 289.0,
      "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:00:43Z",
+     "checked_at": "2026-12-11T14:00:28Z",
+     "source": "logged-in NCL account"
+    },
+    "BX": {
+     "type": "BALCONY",
+     "website_fare_pp": 259.0,
+     "florida_fare_pp": 259.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:06Z",
+     "source": "logged-in NCL account"
+    },
+    "H2": {
+     "type": "HAVEN",
+     "website_fare_pp": 2649.0,
+     "florida_fare_pp": 2649.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:04:03Z",
+     "source": "logged-in NCL account"
+    },
+    "H3": {
+     "type": "HAVEN",
+     "website_fare_pp": 1949.0,
+     "florida_fare_pp": 1949.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:56Z",
+     "source": "logged-in NCL account"
+    },
+    "H6": {
+     "type": "HAVEN",
+     "website_fare_pp": 1699.0,
+     "florida_fare_pp": 1699.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:50Z",
+     "source": "logged-in NCL account"
+    },
+    "H7": {
+     "type": "HAVEN",
+     "website_fare_pp": 1449.0,
+     "florida_fare_pp": 1449.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:44Z",
+     "source": "logged-in NCL account"
+    },
+    "HA": {
+     "type": "HAVEN",
+     "website_fare_pp": 1399.0,
+     "florida_fare_pp": 1399.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:39Z",
+     "source": "logged-in NCL account"
+    },
+    "HF": {
+     "type": "HAVEN",
+     "website_fare_pp": 1349.0,
+     "florida_fare_pp": 1349.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:33Z",
+     "source": "logged-in NCL account"
+    },
+    "HG": {
+     "type": "HAVEN",
+     "website_fare_pp": 1299.0,
+     "florida_fare_pp": 1299.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:26Z",
      "source": "logged-in NCL account"
     },
     "HI": {
      "type": "HAVEN",
-     "website_fare_pp": 1649.0,
-     "florida_fare_pp": 1649.0,
+     "website_fare_pp": 1199.0,
+     "florida_fare_pp": 1199.0,
      "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:00:55Z",
+     "checked_at": "2026-12-11T14:00:41Z",
+     "source": "logged-in NCL account"
+    },
+    "I4": {
+     "type": "INSIDE",
+     "website_fare_pp": 249.0,
+     "florida_fare_pp": 249.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:00Z",
+     "source": "logged-in NCL account"
+    },
+    "IA": {
+     "type": "INSIDE",
+     "website_fare_pp": 239.0,
+     "florida_fare_pp": 239.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:01:46Z",
+     "source": "logged-in NCL account"
+    },
+    "IB": {
+     "type": "INSIDE",
+     "website_fare_pp": 229.0,
+     "florida_fare_pp": 229.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:01:40Z",
+     "source": "logged-in NCL account"
+    },
+    "IC": {
+     "type": "INSIDE",
+     "website_fare_pp": 219.0,
+     "florida_fare_pp": 219.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:01:33Z",
      "source": "logged-in NCL account"
     },
     "IF": {
      "type": "INSIDE",
-     "website_fare_pp": 199.0,
-     "florida_fare_pp": 199.0,
+     "website_fare_pp": 209.0,
+     "florida_fare_pp": 209.0,
      "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:00:23Z",
+     "checked_at": "2026-12-11T14:00:15Z",
+     "source": "logged-in NCL account"
+    },
+    "IX": {
+     "type": "INSIDE",
+     "website_fare_pp": 189.0,
+     "florida_fare_pp": 189.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:01:20Z",
+     "source": "logged-in NCL account"
+    },
+    "M1": {
+     "type": "MINISUITE",
+     "website_fare_pp": 619.0,
+     "florida_fare_pp": 619.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:20Z",
+     "source": "logged-in NCL account"
+    },
+    "M4": {
+     "type": "MINISUITE",
+     "website_fare_pp": 369.0,
+     "florida_fare_pp": 369.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:01Z",
+     "source": "logged-in NCL account"
+    },
+    "M6": {
+     "type": "MINISUITE",
+     "website_fare_pp": 389.0,
+     "florida_fare_pp": 389.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:03:07Z",
+     "source": "logged-in NCL account"
+    },
+    "MA": {
+     "type": "MINISUITE",
+     "website_fare_pp": 349.0,
+     "florida_fare_pp": 349.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:54Z",
      "source": "logged-in NCL account"
     },
     "MB": {
@@ -38,15 +214,55 @@
      "website_fare_pp": 339.0,
      "florida_fare_pp": 339.0,
      "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:00:49Z",
+     "checked_at": "2026-12-11T14:00:35Z",
+     "source": "logged-in NCL account"
+    },
+    "MX": {
+     "type": "MINISUITE",
+     "website_fare_pp": 299.0,
+     "florida_fare_pp": 299.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:18Z",
+     "source": "logged-in NCL account"
+    },
+    "O4": {
+     "type": "OCEANVIEW",
+     "website_fare_pp": 319.0,
+     "florida_fare_pp": 319.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:30Z",
+     "source": "logged-in NCL account"
+    },
+    "O5": {
+     "type": "OCEANVIEW",
+     "website_fare_pp": 329.0,
+     "florida_fare_pp": 329.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:02:48Z",
+     "source": "logged-in NCL account"
+    },
+    "OA": {
+     "type": "OCEANVIEW",
+     "website_fare_pp": 239.0,
+     "florida_fare_pp": 199.0,
+     "off_pp": 40.0,
+     "checked_at": "2026-12-11T14:01:53Z",
      "source": "logged-in NCL account"
     },
     "OB": {
      "type": "OCEANVIEW",
      "website_fare_pp": 229.0,
-     "florida_fare_pp": 229.0,
-     "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:00:36Z",
+     "florida_fare_pp": 199.0,
+     "off_pp": 30.0,
+     "checked_at": "2026-12-11T14:00:22Z",
+     "source": "logged-in NCL account"
+    },
+    "OX": {
+     "type": "OCEANVIEW",
+     "website_fare_pp": 209.0,
+     "florida_fare_pp": 194.0,
+     "off_pp": 15.0,
+     "checked_at": "2026-12-11T14:01:26Z",
      "source": "logged-in NCL account"
     }
    },
@@ -55,20 +271,108 @@
   "aura-2027-06-14": {
    "package_id": "25729291",
    "categories": {
+    "B4": {
+     "type": "BALCONY",
+     "website_fare_pp": 1569.0,
+     "florida_fare_pp": 1569.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:13Z",
+     "source": "logged-in NCL account"
+    },
+    "BA": {
+     "type": "BALCONY",
+     "website_fare_pp": 1539.0,
+     "florida_fare_pp": 1539.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:01Z",
+     "source": "logged-in NCL account"
+    },
+    "BB": {
+     "type": "BALCONY",
+     "website_fare_pp": 1499.0,
+     "florida_fare_pp": 1499.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:04:54Z",
+     "source": "logged-in NCL account"
+    },
     "BF": {
      "type": "BALCONY",
      "website_fare_pp": 1479.0,
      "florida_fare_pp": 1479.0,
      "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:01:18Z",
+     "checked_at": "2026-12-11T14:01:01Z",
+     "source": "logged-in NCL account"
+    },
+    "H4": {
+     "type": "HAVEN",
+     "website_fare_pp": 5749.0,
+     "florida_fare_pp": 5749.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:06:42Z",
+     "source": "logged-in NCL account"
+    },
+    "H5": {
+     "type": "HAVEN",
+     "website_fare_pp": 3649.0,
+     "florida_fare_pp": 3649.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:06:17Z",
+     "source": "logged-in NCL account"
+    },
+    "H6": {
+     "type": "HAVEN",
+     "website_fare_pp": 4699.0,
+     "florida_fare_pp": 4699.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:06:23Z",
+     "source": "logged-in NCL account"
+    },
+    "HA": {
+     "type": "HAVEN",
+     "website_fare_pp": 4699.0,
+     "florida_fare_pp": 4699.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:06:30Z",
+     "source": "logged-in NCL account"
+    },
+    "HB": {
+     "type": "HAVEN",
+     "website_fare_pp": 4699.0,
+     "florida_fare_pp": 4699.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:06:37Z",
      "source": "logged-in NCL account"
     },
     "HE": {
      "type": "HAVEN",
-     "website_fare_pp": 3299.0,
-     "florida_fare_pp": 3299.0,
+     "website_fare_pp": 2849.0,
+     "florida_fare_pp": 2849.0,
      "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:01:31Z",
+     "checked_at": "2026-12-11T14:01:14Z",
+     "source": "logged-in NCL account"
+    },
+    "I4": {
+     "type": "INSIDE",
+     "website_fare_pp": 1059.0,
+     "florida_fare_pp": 1059.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:04:35Z",
+     "source": "logged-in NCL account"
+    },
+    "IA": {
+     "type": "INSIDE",
+     "website_fare_pp": 979.0,
+     "florida_fare_pp": 979.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:04:22Z",
+     "source": "logged-in NCL account"
+    },
+    "IB": {
+     "type": "INSIDE",
+     "website_fare_pp": 959.0,
+     "florida_fare_pp": 959.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:04:16Z",
      "source": "logged-in NCL account"
     },
     "IF": {
@@ -76,15 +380,71 @@
      "website_fare_pp": 949.0,
      "florida_fare_pp": 949.0,
      "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:01:05Z",
+     "checked_at": "2026-12-11T14:00:48Z",
+     "source": "logged-in NCL account"
+    },
+    "IX": {
+     "type": "INSIDE",
+     "website_fare_pp": 899.0,
+     "florida_fare_pp": 899.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:04:09Z",
+     "source": "logged-in NCL account"
+    },
+    "M2": {
+     "type": "MINISUITE",
+     "website_fare_pp": 1929.0,
+     "florida_fare_pp": 1929.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:45Z",
+     "source": "logged-in NCL account"
+    },
+    "M4": {
+     "type": "MINISUITE",
+     "website_fare_pp": 1699.0,
+     "florida_fare_pp": 1699.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:31Z",
+     "source": "logged-in NCL account"
+    },
+    "MA": {
+     "type": "MINISUITE",
+     "website_fare_pp": 1649.0,
+     "florida_fare_pp": 1649.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:19Z",
      "source": "logged-in NCL account"
     },
     "MB": {
      "type": "MINISUITE",
-     "website_fare_pp": 1719.0,
-     "florida_fare_pp": 1719.0,
+     "website_fare_pp": 1599.0,
+     "florida_fare_pp": 1599.0,
      "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:01:24Z",
+     "checked_at": "2026-12-11T14:01:07Z",
+     "source": "logged-in NCL account"
+    },
+    "MX": {
+     "type": "MINISUITE",
+     "website_fare_pp": 1549.0,
+     "florida_fare_pp": 1549.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:07Z",
+     "source": "logged-in NCL account"
+    },
+    "O4": {
+     "type": "OCEANVIEW",
+     "website_fare_pp": 1319.0,
+     "florida_fare_pp": 1319.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:04:48Z",
+     "source": "logged-in NCL account"
+    },
+    "OA": {
+     "type": "OCEANVIEW",
+     "website_fare_pp": 1159.0,
+     "florida_fare_pp": 1159.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:04:41Z",
      "source": "logged-in NCL account"
     },
     "OB": {
@@ -92,7 +452,63 @@
      "website_fare_pp": 1049.0,
      "florida_fare_pp": 1049.0,
      "off_pp": 0.0,
-     "checked_at": "2026-12-01T18:01:12Z",
+     "checked_at": "2026-12-11T14:00:54Z",
+     "source": "logged-in NCL account"
+    },
+    "OX": {
+     "type": "OCEANVIEW",
+     "website_fare_pp": 999.0,
+     "florida_fare_pp": 999.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:04:29Z",
+     "source": "logged-in NCL account"
+    },
+    "SH": {
+     "type": "SUITE",
+     "website_fare_pp": 2699.0,
+     "florida_fare_pp": 2699.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:06:11Z",
+     "source": "logged-in NCL account"
+    },
+    "SI": {
+     "type": "SUITE",
+     "website_fare_pp": 2349.0,
+     "florida_fare_pp": 2349.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:51Z",
+     "source": "logged-in NCL account"
+    },
+    "SJ": {
+     "type": "SUITE",
+     "website_fare_pp": 2399.0,
+     "florida_fare_pp": 2399.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:58Z",
+     "source": "logged-in NCL account"
+    },
+    "SK": {
+     "type": "SUITE",
+     "website_fare_pp": 1849.0,
+     "florida_fare_pp": 1849.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:38Z",
+     "source": "logged-in NCL account"
+    },
+    "SL": {
+     "type": "SUITE",
+     "website_fare_pp": 1649.0,
+     "florida_fare_pp": 1649.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:05:25Z",
+     "source": "logged-in NCL account"
+    },
+    "SR": {
+     "type": "SUITE",
+     "website_fare_pp": 2449.0,
+     "florida_fare_pp": 2449.0,
+     "off_pp": 0.0,
+     "checked_at": "2026-12-11T14:06:04Z",
      "source": "logged-in NCL account"
     }
    },
