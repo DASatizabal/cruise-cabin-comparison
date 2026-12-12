@@ -547,8 +547,9 @@ def schema5(data):
     """A schema 5 copy of a price file (5.4.0, party size 1). A schema 4 file (the committed one
     until the first refresh after 5.4.0) gets 1 guest prices shaped like NCL's answers in the probe
     of 2026-11-15: the solo prices above, regular cabins at twice the 2 guest fare per guest plus
-    taxes for one, and the two 1 guest price summaries (regular and solo, $50 deposit in 84 hours)
-    with their formula checks, as fetch_prices.py would write them."""
+    taxes for one, and the two 1 guest price summaries (regular and solo, NCL's per guest deposit
+    for one guest in 84 hours: $100 on the Getaway and $150 on the Aura since NCL's new fares of
+    Dec 10, 2026) with their formula checks, as fetch_prices.py would write them."""
     d = schema4(data)
     if d["schema_version"] == 5:
         return d
@@ -584,6 +585,7 @@ def schema5(data):
             x.setdefault("kind", "regular")
         two_sum = next(x for x in s["price_summaries"] if x["guests"] == 2)
         ones = []
+        dep1 = float(s["payment"]["standard_deposit_per_guest"])
         for kind in ("regular", "solo"):
             if kind not in picks:
                 continue
@@ -595,13 +597,13 @@ def schema5(data):
                          "fare_total": one["cabin_total"] - tax, "fare_per_guest": [one["cabin_total"] - tax], "fare_title": "Free 2nd Guest",
                          "taxes_per_guest": [tax], "open_bar": {"title": "Unlimited Open Bar", "per_guest": [bar]},
                          "specialty_dining": {"title": grat["specialty_dining"]["title"] if grat else "Specialty Dining", "per_guest": [dining]},
-                         "grand_total": one["cabin_total"] + bar + dining, "deposit": 50.0, "deposit_due_hours": 84,
+                         "grand_total": one["cabin_total"] + bar + dining, "deposit": dep1, "deposit_due_hours": 84,
                          "final_payment_due": two_sum.get("final_payment_due"), "kind": kind})
             d["checks"]["formula"].append({"sailing": s["id"], "guests": 1, "kind": kind, "category": c["code"],
                                            "expected": one["cabin_total"] + bar + dining, "ncl_total": one["cabin_total"] + bar + dining, "ok": True})
             d["checks"]["one_guest"].append({"sailing": s["id"], "kind": kind, "category": c["code"], "ok": True, "why": None})
             d["checks"]["deposits"].append({"sailing": s["id"], "guests": 1, "kind": kind, "type": t["code"], "category": c["code"],
-                                            "rule": fp.ONE_GUEST_RULE, "deposit": 50.0, "expected": 50, "ok": True})
+                                            "rule": fp.ONE_GUEST_RULE, "deposit": dep1, "expected": dep1, "ok": True})
         s["price_summaries"] = ones + s["price_summaries"]
         for c in d["checks"]["formula"]:
             c.setdefault("kind", "regular")
@@ -2142,6 +2144,16 @@ def solo_count_ok():
     return count == 10 and why is None
 
 
+def test_alerts_off():
+    """6.0.0 (NOTES.md, "Alerts off and NCL's new fares (6.0.0)"): the refresh workflow opens no
+    GitHub issue (the CruiseNext offer watch still writes data/offers.json for the page)."""
+    with open(os.path.join(os.path.dirname(TOOLS), ".github", "workflows", "refresh-prices.yml"), encoding="utf-8") as f:
+        wf = f.read()
+    check("Alerts off: no issues: write in the refresh workflow", "issues: write" in wf, False)
+    check("Alerts off: no gh issue command in the refresh workflow", "gh issue" in wf, False)
+    check("Alerts off: the CruiseNext page is still read daily", "python3 tools/fetch_offers.py --previous data/offers.json --out data/offers.new.json" in wf, True)
+
+
 def test_family_checks():
     """Release check (5.2.0): the family alerts Worker's preview address must be off to merge."""
     import check_release
@@ -2199,6 +2211,7 @@ if __name__ == "__main__":
     test_saved_one_guest()
     test_counts_one_guest()
     test_eastern_dates()
+    test_alerts_off()
     test_family_checks()
     test_no_em_dashes()
     print(f"\n{'All tests passed' if not FAILED else str(len(FAILED)) + ' FAILED: ' + '; '.join(FAILED)}")

@@ -1,16 +1,31 @@
-# Family alerts (Cloudflare Worker and Apps Script, 5.2.0)
+# Family alerts (Cloudflare Worker and Apps Script, 5.2.0; alerts off since 6.0.0)
 
-`worker.js` is the Cloudflare Worker `cruise-family-alerts`, separate from the Deck Finder Worker and from `cruise-refresh-trigger`. It runs the family price watch ("Watch this price" on the page) and sends the Make Selection booking requests. `apps-script/Code.gs` is the Apps Script that sends its emails from the owner's Gmail. NOTES.md, "Family price watch and booking emails".
+`worker.js` is the Cloudflare Worker `cruise-family-alerts`, separate from the Deck Finder Worker and from `cruise-refresh-trigger`. Since 6.0.0 (Dec 2026) it only sends the Make Selection booking requests: alerts are off because everyone who was going has booked. `apps-script/Code.gs` is the Apps Script that sends its emails from the owner's Gmail. NOTES.md, "Family price watch and booking emails" and "Alerts off and NCL's new fares (6.0.0)".
 
-- **What is stored:** price watches only, in the Cloudflare D1 database `cruise-family-alerts`: the email address, the option, ship and cabin code, party size, Florida answer, the person's choices (drop per guest, few left, sold out, how often), prices and dates. Links in the emails carry random tokens; only their SHA-256 is stored. Unconfirmed watches are deleted after 48 hours, a stopped watch at once, everything from Jun 11, 2027 (Eastern). Booking requests are never stored or logged: the Worker checks them, builds the two emails and drops them.
-- **Who can call it:** only the page's address, `https://dasatizabal.github.io` (plus `https://raw.githack.com` while `TEST_ORIGIN` is set for testing). Starting a watch and sending a booking request need Cloudflare Turnstile.
+- **Alerts off (6.0.0):** `/watch`, `/confirm`, `/unsubscribe` and `/manage` only answer "Price alerts were turned off on Dec 11, 2026." (HTTP 410) and store nothing. The cron handler does nothing, and the cron triggers are removed in Cloudflare (below). The D1 database is no longer read or written; its rows were deleted (below).
+- **What is stored:** nothing. Booking requests are never stored or logged: the Worker checks them, builds the two emails and drops them.
+- **Who can call it:** only the page's address, `https://dasatizabal.github.io` (plus `https://raw.githack.com` while `TEST_ORIGIN` is set for testing). Sending a booking request needs Cloudflare Turnstile.
 - **Secrets:** only in Cloudflare (Worker secrets `TURNSTILE_SECRET`, `APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`) and in the Apps Script (Script Properties, `SHARED_SECRET`, the same value as `APPS_SCRIPT_SECRET`). Never in this repo, a note, an email or a file. The owner's email address is in no file and no setting: the Apps Script sends "owner" mail to the account it runs as.
-- **Email limits:** a free Gmail account can send 100 emails a day from Apps Script. Price watch emails always leave 20 of them for booking requests; an alert that can't be sent waits for the next check. A booking request is sent whole (David's email and the sender's copy) or not at all.
-- **Checks:** cron triggers `30 12 * * *` and `30 17 * * *` (UTC, after the price and count refreshes) read the published `data/prices.json`, `data/counts.json` and `data/florida.json`. No NCL calls. A price is checked once per new prices file, and never on a party size NCL didn't update that day. "At most once a day" watches are checked only on the morning check.
+- **Email limits:** a free Gmail account can send 100 emails a day from Apps Script. A booking request is sent whole (David's email and the sender's copy) or not at all.
+- **Fare (6.0.0):** each booking in a request carries `fare` (`flexible`, `early_advantage`, `essential` or `select`). Essential only on a Guarantee cabin, Select only when the balance is due when booking (the final payment date has passed), and only then. Both emails show it; an Early Advantage booking with a CruiseNext credit adds "A CruiseNext credit on an Early Advantage booking is forfeited if the booking is cancelled before final payment." A request without `fare` (a page from before 6.0.0) says "Fare: not asked". NCL's deposit offers (2-For-1 Deposits) are no longer written in the emails.
 - **Logs:** counts and fixed words only. Never an email address, a name, a token or anything from a booking request.
-- **Tests:** `node --test "tools/family-alerts/test/*.test.mjs"` (Node 22.13 or later; a stand-in for D1, the data files, Turnstile and the Apps Script; no network). The release check fails while `TEST_ORIGIN` is set.
+- **Tests:** `node --test "tools/family-alerts/test/*.test.mjs"` (Node 22.13 or later; a stand-in for D1, Turnstile and the Apps Script; no network). The release check fails while `TEST_ORIGIN` is set.
 
-## Setup
+## Turning the alerts off in Cloudflare (6.0.0, before merging)
+
+Do these in order, before the pull request is merged (the page's new requests carry the fare, which only the new Worker writes in the emails). Nothing else in Cloudflare changes: keep the Worker, its three secrets, its `DB` binding, the D1 database, the Turnstile widget `cruise family`, the Apps Script and the `cruise-refresh-trigger` Worker exactly as they are.
+
+1. In a new tab, open https://github.com/DASatizabal/cruise-cabin-comparison/blob/claude/keen-fermi-0yy5us/tools/family-alerts/worker.js and click "Copy raw file".
+2. In the Cloudflare dashboard, open "Compute (Workers)" and then "Workers & Pages" in the left menu. Click `cruise-family-alerts`.
+3. Click "Edit code". Click inside the code, press Ctrl+A, press Delete, press Ctrl+V, then click "Deploy" at the top right and confirm. Go back to the Worker's page (its name at the top left).
+4. Open "Settings" and find "Trigger Events". It lists two cron triggers, `30 12 * * *` and `30 17 * * *`. Next to `30 12 * * *`, click the three dots (or the trash can), click "Delete" (or "Remove") and confirm. Do the same for `30 17 * * *`. "Trigger Events" now shows no cron trigger.
+5. In the left menu open "Storage & databases", then "D1 SQL database", and click `cruise-family-alerts`. Open the "Console" tab.
+6. Type `DELETE FROM watches;` and click "Execute".
+7. Clear the box, type `DELETE FROM tokens;` and click "Execute".
+8. Clear the box, type `SELECT (SELECT COUNT(*) FROM watches) + (SELECT COUNT(*) FROM tokens) AS left_over;` and click "Execute". The answer is `0`.
+9. Open https://cruise-family-alerts.dasatizabal.workers.dev in a browser tab. It shows "Cruise family alerts. Nothing to see here."
+
+## Setup (5.2.0, kept for the record)
 
 Do the parts in this order. Each part says what to keep for later. Never paste a secret anywhere except the place the step names.
 
