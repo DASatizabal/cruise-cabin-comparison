@@ -12,7 +12,7 @@ the website, amber after 9 days, not used after 15, a discount on both ships and
 and the switch off (NOTES.md, "Florida resident rates").
 
 Make Selection (5.2.0, NOTES.md "Make Selection"): the window on every card at 360 px, the price
-without gratuities (gratuities listed, not added), NCL's deposit and the 2-For-1 line, one and two
+without gratuities (gratuities listed, not added), NCL's deposit (no 2-For-1 line since 6.0.0), one and two
 CruiseNext credits (DoubleUp and TripleUp from a test data/offers.json, schema 2 and schema 1:
 one, two and three credits, read too long ago, ended, credits not read, a cabin type it doesn't
 cover), a Haven deposit (10% of the fare, a credit covering part of it), the
@@ -21,13 +21,13 @@ every field (a kid's date of birth that doesn't match the age on the page), a sc
 file (deposit not found), and sending to a stand-in for the Worker (the request it gets, nothing
 saved in the browser).
 
-Price watch (5.2.0, NOTES.md "Family price watch and booking emails"): "Watch this price" on every
-card at 360 px, the Florida question and the price watched (the same number as the Worker's own
-rule, tools/family-alerts/worker.js, run with node when it is installed), the request to a
-stand-in Worker, its refusal, nothing saved in the browser, and the links from the emails
-(#confirm=, #unsubscribe=, #manage= with stopping one and all; the token leaves the address bar).
-Every copy of the page gets an empty FAMILY_API except the stand-in one, so Cloudflare's Turnstile
-script is never loaded.
+Alerts off and NCL's new fares (6.0.0, NOTES.md "Alerts off and NCL's new fares (6.0.0)"): no price
+watch button anywhere, a link from an old price watch email only says alerts are off (the token
+leaves the address bar and nothing is sent), the "Early Advantage fare" labels, and Make
+Selection's fare question (Flexible and Early Advantage, Essential on a Guarantee cabin, Select
+alone after the final payment date), NCL's rules with each ship's dates, and the fare in the
+request. Every copy of the page gets an empty FAMILY_API except the stand-in one, so Cloudflare's
+Turnstile script is never loaded.
 
 Layout (5.2.0): the option tiles at 360 px and 1280 px (none selected and the prompt on the first
 visit, cards in tile order, side by side on a wide screen and stacked on a phone, remembered on
@@ -657,11 +657,19 @@ with sync_playwright() as pw:
             page.fill(f"#g{i}_citizenship", "United States")
         page.fill("#g0_email", "guest1@example.com")
         page.fill("#g0_phone", "305 555 0100")
+        # 6.0.0: a fare for every booking (Early Advantage, or the only fare offered).
+        page.evaluate("""() => { for (const f of document.querySelectorAll('#msFare fieldset')) if (!f.querySelector('input:checked'))
+                                   (f.querySelector('input[value=early_advantage]') || f.querySelector('input')).click(); }""")
 
     gw = next(x for x in sites["ms_api"]["sailings"] if x["id"].startswith("getaway"))
     au = next(x for x in sites["ms_api"]["sailings"] if x["id"].startswith("aura"))
     cat = lambda sl, code: next(c for t in sl["types"] for c in t["categories"] if c["code"] == code)
     doubleup_on = offers_file()
+    # NCL's deposit per guest and final payment date as the data file has them (6.0.0: $100 and
+    # Mar 28, 2027 on the Getaway, $150 and Mar 16, 2027 on the Aura since NCL's fares of Dec 10, 2026).
+    fmt_iso = lambda iso: (lambda d: f"{d.strftime('%b')} {d.day}, {d.year}")(dt.date.fromisoformat(iso))
+    g_final, a_final = gw["payment"]["final_payment_due"], au["payment"]["final_payment_due"]
+    g_dpg, a_dpg = gw["payment"]["standard_deposit_per_guest"], au["payment"]["standard_deposit_per_guest"]
 
     # 1. Getaway card, 2 adults, Balcony (default BF). DoubleUp on today.
     page, errs, _ = ms_open("ms_api", offers=doubleup_on)
@@ -692,20 +700,22 @@ with sync_playwright() as pw:
          page.evaluate("(() => { const f = document.querySelector('#msMath [data-booking=G] fieldset'); return [f.children[0].tagName, f.children[1].className, document.querySelectorAll('#msMath .ms-explain').length]; })()"),
          ["LEGEND", "ms-explain", 1])
     texts = choice_texts(page, "G")
-    same("Make Selection: NCL's deposit with the 2-For-1 line, one credit, two credits (DoubleUp, Balcony)", [t.split("\n")[0] for t in texts],
-         [f"NCL's deposit: $100 ($50 per guest x 2), due within {gw['payment']['by_guests']['2']['due_hours']} hours of booking", "One of David's CruiseNext credits: $250 toward the cruise, you pay David $125",
+    same("Make Selection: NCL's deposit, one credit, two credits (DoubleUp, Balcony)", [t.split("\n")[0] for t in texts],
+         [f"NCL's deposit: {page_money(2 * g_dpg)} ({page_money(g_dpg)} per guest x 2), due within {gw['payment']['by_guests']['2']['due_hours']} hours of booking", "One of David's CruiseNext credits: $250 toward the cruise, you pay David $125",
           "Two of David's CruiseNext credits (NCL's DoubleUp offer): $500 toward the cruise, you pay David $250"])
-    check("Make Selection: NCL's deposit offer in NCL's words", "Includes NCL's 2-For-1 Deposits offer: Lock-in this vacation today" in texts[0], texts[0])
+    check("Make Selection: no 2-For-1 Deposits text (NCL's deposit offers ended on Dec 10, 2026)", "2-For-1" not in page.inner_text("#msDialog"), texts[0])
     check("Make Selection: CruiseNext steps hidden until a credit is chosen", not page.is_visible("#msCn"))
     page.check("input[name='msDepG'][value='ncl']")
     rows = booking_rows(page, "G")
     same("Make Selection, NCL deposit: deposit and balance by the final payment date (from the Total)", rows[-2:],
-         [("Deposit to NCL at booking", "$100"), ("Balance, due by Feb 11, 2027", page_money(card_total - 100))])
+         [("Deposit to NCL at booking", page_money(2 * g_dpg)), (f"Balance, due by {fmt_iso(g_final)}", page_money(card_total - 2 * g_dpg))])
     page.check("input[name='msDepG'][value='credit1']")
     rows = booking_rows(page, "G")
     same("Make Selection, one credit: $250 off, no deposit due, pay David $125", rows[-4:],
          [("CruiseNext credit toward the cruise: 1 x $250", "−$250"), ("Deposit due at booking (the credit is the deposit)", "$0"),
-          ("Balance, due by Feb 11, 2027", page_money(card_total - 250)), ("Pay David for the credits", "$125")])
+          (f"Balance, due by {fmt_iso(g_final)}", page_money(card_total - 250)), ("Pay David for the credits", "$125")])
+    same("Make Selection: the CruiseNext explainer says what happens to a credit on an Early Advantage booking",
+         page.inner_text("#msMath .ms-explain").endswith("A CruiseNext credit on an Early Advantage booking is forfeited if the booking is cancelled before final payment."), True)
     check("Make Selection, credit: CruiseNext steps shown with NCL's sign-up page",
           page.is_visible("#msCn") and page.get_attribute("#msCn a", "href") == "https://www.ncl.com/account-access/register")
     page.check("input[name='msLat'][value='have']")   # 5.4.1: "I have a Latitudes Rewards number"
@@ -720,7 +730,31 @@ with sync_playwright() as pw:
          (True, "If NCL ends its DoubleUp offer before the booking is made, only one credit can be used."))
     page.click("#msSend")
     st = page.inner_text("#msStatus")
-    check("Make Selection: sending an empty form lists what's missing", "Enter guest 1's first name." in st and "Enter guest 1's Latitudes number" in st, st[:200])
+    check("Make Selection: sending an empty form lists what's missing", "Enter guest 1's first name." in st and "Enter guest 1's Latitudes number" in st
+          and "Choose the fare." in st, st[:300])
+    # 6.0.0: the fare question and NCL's rules for bookings made from Dec 10, 2026.
+    same("Fare: the question, nothing selected, Flexible and Early Advantage on a cabin that isn't a Guarantee",
+         (page.inner_text("#msFare legend"), page.eval_on_selector_all("input[name='msFareG']", "els => els.map(e => [e.value, e.checked])")),
+         ("Which fare do you want?", [["flexible", False], ["early_advantage", False]]))
+    fare_text = page.inner_text("#msFare")
+    g_dep = dt.date.fromisoformat(gw["depart"])
+    cancel = (f"Then a cancellation charge of 50% from {fmt_iso((dt.date.fromisoformat(g_final) + dt.timedelta(days=1)).isoformat())} (the day after final payment), "
+              f"75% from {fmt_iso((g_dep - dt.timedelta(days=60)).isoformat())} (60 days before sailing), "
+              f"100% from {fmt_iso((g_dep - dt.timedelta(days=30)).isoformat())} (30 days before sailing).")
+    for want in ["Prices are NCL's Early Advantage fare, for bookings made from Dec 10, 2026. NCL's Flexible fare costs more, but its deposit is refundable and it has no change fees before final payment.",
+                 "Flexible: refundable deposit, no change fees before final payment. NCL's highest price, so David will confirm the Flexible price with NCL.",
+                 "Early Advantage: the prices on this page. Non-refundable deposit, $100 per guest to change the ship or date, and NCL's Best Price Guarantee until 72 hours before sailing.",
+                 f"Deposit: {page_money(g_dpg)} per guest, Studio through Club Balcony Suite; Suites and The Haven 10% of the fare.",
+                 f"Final payment: {fmt_iso(g_final)} ({(g_dep - dt.date.fromisoformat(g_final)).days} days before sailing).",
+                 "Cancelling: before final payment, a Flexible deposit is refunded; Early Advantage and Essential deposits are not. " + cancel,
+                 "Changes: Flexible has no change fees before final payment. Early Advantage costs $100 per guest to change the ship or date. Essential and Select can't be changed."]:
+        check(f"Fare: '{want[:70]}'", want in fare_text, fare_text[:600])
+    check("Fare: no Essential or Select on this cabin", "Essential:" not in fare_text and "Select:" not in fare_text)
+    page.check("input[name='msFareG'][value='flexible']")
+    same("Fare, Flexible: the amounts are the Early Advantage fare, David confirms the Flexible price", (page.is_visible("#msFareNote"), page.inner_text("#msFareNote")),
+         (True, "The amounts below are NCL's Early Advantage fare. David will confirm the Flexible price with NCL before booking."))
+    page.check("input[name='msFareG'][value='early_advantage']")
+    check("Fare, Early Advantage: no note", not page.is_visible("#msFareNote"))
     check("Make Selection: no sideways scrolling at 360 px", wide(page) <= 360 and dialog_fits(page), wide(page))
     page.click("[data-ms-close]")
     page.wait_for_function("document.getElementById('msDialog').innerHTML === ''", timeout=3000)
@@ -811,7 +845,7 @@ with sync_playwright() as pw:
     texts = choice_texts(page, "A")
     check(f"Make Selection, Haven {code}: NCL's deposit is 10% of the cruise fare ({dep_text})",
           texts[0].startswith(f"NCL's deposit: {dep_text} (10% of the cruise fare, NCL's rule for Suites and The Haven)"), texts[0])
-    check("Make Selection, Haven: no 2-For-1 line", "2-For-1" not in texts[0], texts[0])
+    check("Make Selection, Haven: no 2-For-1 line", "2-For-1" not in page.inner_text("#msDialog"), texts[0])
     check("Make Selection, Haven: says a credit covers part of the deposit", "covers part of NCL's deposit" in texts[1], texts[1])
     page.check("input[name='msDepA'][value='credit1']")
     rows = booking_rows(page, "A")
@@ -861,16 +895,22 @@ with sync_playwright() as pw:
     page.check("input[name='msDepG'][value='credit1']")
     page.check("input[name='msDepA'][value='ncl']")
     g_rows, a_rows = dict(booking_rows(page, "G")), dict(booking_rows(page, "A"))
-    same("Make Selection, 8 nights, 4 guests: NCL's deposit $200 on the Aura", a_rows["Deposit to NCL at booking"], "$200")
+    same(f"Make Selection, 8 nights, 4 guests: NCL's deposit {page_money(4 * a_dpg)} on the Aura", a_rows["Deposit to NCL at booking"], page_money(4 * a_dpg))
+    same("Fare, 8 nights: one question per booking",
+         page.eval_on_selector_all("#msFare legend", "els => els.map(e => e.innerText)"),
+         ["Which fare do you want for the Getaway booking?", "Which fare do you want for the Aura booking?"])
+    same("Fare, 8 nights: NCL's rules with each ship's own final payment date",
+         [x.split(" (")[0] for x in page.eval_on_selector_all("#msFare .ms-rules li:nth-child(2)", "els => els.map(e => e.innerText)")],
+         [f"Final payment: {fmt_iso(g_final)}", f"Final payment: {fmt_iso(a_final)}"])
     tot = page.query_selector_all("#msMath .ms-booking")[-1]
     trows = dict((r.query_selector(".k").inner_text(), r.query_selector(".v").inner_text()) for r in tot.query_selector_all(".row"))
     same("Make Selection, 8 nights: Total = both Totals = the 8 night card's Total", (money(trows["Total"]), money(trows["Total"])),
          (money(g_rows["Total"]) + money(a_rows["Total"]), money(page.inner_text('.card[data-option="8"] .price-total'))))
     same("Make Selection, 8 nights: the explainer once, under the first booking", page.eval_on_selector_all("#msMath .ms-explain", "els => els.map(e => e.closest('[data-booking]').dataset.booking)"), ["G"])
     same("Make Selection, 8 nights: balances listed with each date and added",
-         money(trows["Balances: Getaway due by Feb 11, 2027, Aura due by Feb 14, 2027"]),
-         money(g_rows["Balance, due by Feb 11, 2027"]) + money(a_rows["Balance, due by Feb 14, 2027"]))
-    same("Make Selection, 8 nights: pay David $125, at booking $200", (trows["Pay David for the credits"], trows["Paid to NCL at booking"]), ("$125", "$200"))
+         money(trows[f"Balances: Getaway due by {fmt_iso(g_final)}, Aura due by {fmt_iso(a_final)}"]),
+         money(g_rows[f"Balance, due by {fmt_iso(g_final)}"]) + money(a_rows[f"Balance, due by {fmt_iso(a_final)}"]))
+    same(f"Make Selection, 8 nights: pay David $125, at booking {page_money(4 * a_dpg)}", (trows["Pay David for the credits"], trows["Paid to NCL at booking"]), ("$125", page_money(4 * a_dpg)))
     same("Make Selection, 4 guests: guest details in NCL's order",
          [l.inner_text() for l in page.query_selector_all(".ms-guest legend")], ["Guest 1 (adult)", "Guest 2 (adult)", "Guest 3 (age 15 on Jun 11, 2027)", "Guest 4 (age 7 on Jun 11, 2027)"])
     fill_guests(page, [None, None, 15, 7])
@@ -908,12 +948,14 @@ with sync_playwright() as pw:
     same("Make Selection, send: the request", (req.get("kind"), req.get("turnstile"), req.get("option"), req.get("note"), req.get("party")),
          ("booking", "test-token", "Option 1: 3 nights", "Prices can change until NCL confirms the booking.", {"adults": 2, "kid_ages": [15]}))
     same("Make Selection, send: the booking's numbers", (b0.get("ship"), b0.get("deposit_choice"), b0.get("credits"), b0.get("due_at_booking"), b0.get("pay_david"), b0.get("balance_due")),
-         ("Norwegian Getaway", "credit1", 1, 0, 125, "2027-02-11"))
+         ("Norwegian Getaway", "credit1", 1, 0, 125, g_final))
+    same("Make Selection, send: the fare", b0.get("fare"), "early_advantage")
     same("Make Selection, send: Total - credit = balance", round(b0.get("total", 0) - 250, 2), b0.get("balance"))
     same("Make Selection, send: the window's lines as shown, the Total and the onboard line",
          (b0.get("lines", [{}])[0], b0.get("lines", [{}])[-1]["item"], [x["value"].endswith(" onboard") for x in b0.get("onboard", [])]),
          ({"item": "Cruise fare", "value": b0.get("lines", [{}])[0].get("value")}, "Gratuities paid now (service charges are paid onboard)", [True]))
-    check("Make Selection, send: no old fields", not any(k in b0 for k in ("price_without_gratuities", "not_in_price", "fare", "taxes")), list(b0))
+    check("Make Selection, send: no old fields", not any(k in b0 for k in ("price_without_gratuities", "not_in_price", "taxes")), list(b0))
+    same("Make Selection, send: no deposit offer (6.0.0)", (b0.get("ncl_deposit") or {}).get("offer", "missing"), None)
     same("Make Selection, send: guests and the Florida address",
          ([g["first"] for g in req.get("guests", [])], req.get("florida")),
          (["Test1", "Test2", "Test3"], {"residents": True, "address": {"street": "1 Test Street", "city": "Miami", "state": "FL", "zip": "33101"}}))
@@ -954,232 +996,72 @@ with sync_playwright() as pw:
     # 9. A kid without an age: no Make Selection button.
     page, errs, _ = ms_open("ms_api", stored={"adults": 2, "kids": [None], "type": "balcony", "mode": "same"}, ready=".card .rows")
     same("Make Selection: no button until every kid's age is chosen", page.eval_on_selector_all("button[data-select]", "els => els.length"), 0)
-    same("Price watch: no button until every kid's age is chosen", page.eval_on_selector_all("button[data-watch]", "els => els.length"), 0)
     page.close()
 
-    # Price watch (5.2.0): "Watch this price" under each card's total, at 360 px.
-    TOKEN = "Tk" + "x" * 41
-    LABEL = "Option 1: 3 nights\nNorwegian Getaway, Jun 11 to Jun 14, 2027 (3 nights)\nCabin: Balcony, Decks 8 and 9 (BF)\n2 guests, website price"
+    # 6.0.0: a Guarantee cabin adds Essential; after the final payment date only Select is offered.
+    page, errs, sent = ms_open("ms_api", stored={"adults": 2, "kids": [], "type": "inside", "mode": "same", "compare": ["G"]})
+    gty = next(c for t in gw["types"] for c in t["categories"] if t["code"] == "INSIDE" and c["guarantee"] and c["by_guests"]["2"]["available"])
+    page.click(f'.card[data-option="G"] .cat-list button[data-code="{gty["code"]}"]')
+    page.click('button[data-select="G"]')
+    same(f"Fare, Guarantee {gty['code']}: Flexible, Early Advantage and Essential",
+         page.eval_on_selector_all("input[name='msFareG']", "els => els.map(e => e.value)"), ["flexible", "early_advantage", "essential"])
+    check("Fare, Guarantee: Essential's text", "Essential: Guarantee cabins only. Non-refundable, no changes. David will confirm the Essential price with NCL." in page.inner_text("#msFare"))
+    page.check("input[name='msFareG'][value='essential']")
+    same("Fare, Essential: the note", page.inner_text("#msFareNote"), "The amounts below are NCL's Early Advantage fare. David will confirm the Essential price with NCL before booking.")
+    page.check("input[name='msFl'][value='no']")
+    page.check("input[name='msDepG'][value='ncl']")
+    fill_guests(page, [None, None])
+    page.check("#msMe")
+    page.click("#msSend")
+    page.wait_for_selector(".ms-status.ok")
+    same("Fare, Essential: in the request", (sent[-1]["bookings"][0]["fare"], sent[-1]["bookings"][0]["guarantee"]) if sent else None, ("essential", True))
+    check("Fare, Guarantee: no script errors", not errs, errs[:3])
+    page.close()
+    page, errs, sent = ms_open("ms_api", stored={"adults": 2, "kids": [], "type": "balcony", "mode": "same", "compare": ["G"]})
+    page.evaluate("G.payment.final_payment_due = isoShift(todayEastern(), -1)")
+    page.click('button[data-select="G"]')
+    same("Fare, after the final payment date: only Select", page.eval_on_selector_all("input[name='msFareG']", "els => els.map(e => e.value)"), ["select"])
+    check("Fare, Select: its text", "Select: NCL's only fare inside the final payment window: paid in full when booking, non-refundable." in page.inner_text("#msFare"))
+    page.check("input[name='msFl'][value='no']")
+    check("Fare, Select: paid in full when booking", choice_texts(page, "G")[0].startswith("Pay NCL in full when booking"), choice_texts(page, "G")[0])
+    page.check("input[name='msDepG'][value='ncl']")
+    fill_guests(page, [None, None])
+    page.check("#msMe")
+    page.click("#msSend")
+    page.wait_for_selector(".ms-status.ok")
+    same("Fare, Select: in the request with the balance due when booking", (sent[-1]["bookings"][0]["fare"], sent[-1]["bookings"][0]["balance_due"]) if sent else None, ("select", "when booking"))
+    check("Fare, Select: no script errors", not errs, errs[:3])
+    page.close()
 
-    def pw_open(site, stored=None, answers=None, hash_="", ready=".card .price-total"):
+    # 6.0.0: alerts are off. No price watch button; the "Early Advantage fare" labels.
+    page, errs, sent = ms_open("ms_api", stored={"adults": 2, "kids": [15], "type": "balcony", "mode": "same"})
+    same("Alerts off: no price watch button on any card", page.eval_on_selector_all("button[data-watch], .pw-open", "els => els.length"), 0)
+    same("Alerts off: only Make Selection under each total", page.eval_on_selector_all(".card .ms-open", "els => els.map(e => e.textContent)"), ["Make Selection"] * 3)
+    same("Fare label: under every card's total", page.eval_on_selector_all(".card .price-fare", "els => els.map(e => e.textContent)"), ["Early Advantage fare"] * 3)
+    same("Fare label: the line at the top", page.inner_text("#fareNote"),
+         "Prices are NCL's Early Advantage fare, for bookings made from Dec 10, 2026. NCL's Flexible fare costs more, but its deposit is refundable and it has no change fees before final payment.")
+    check("Alerts off: no sideways scrolling at 360 px, no script errors", wide(page) <= 360 and not errs, errs[:3])
+    page.close()
+    # A link from an old price watch email: alerts are off, the token leaves the address bar, nothing is sent.
+    TOKEN = "A" * 43
+    for kind in ("confirm", "unsubscribe", "manage"):
         page = new_page(viewport={"width": 360, "height": 800})
-        errs, sent = [], []
+        errs, calls = [], []
         page.on("pageerror", lambda e: errs.append(str(e)))
         page.on("console", lambda m: errs.append(m.text) if console_error(m) else None)
-        page.route("https://challenges.cloudflare.com/**", lambda r: r.abort())
-        page.add_init_script(TURNSTILE_STUB)
-
-        def worker(route):
-            path = route.request.url[len(FAMILY_API_TEST):]
-            body = json.loads(route.request.post_data)
-            sent.append((path, body))
-            status, ans = answers(path, body) if answers else (200, {"ok": True, "price": 1, "hours": 48})
-            route.fulfill(status=status, content_type="application/json", body=json.dumps(ans), headers={"Access-Control-Allow-Origin": "*"})
-        page.route(FAMILY_API_TEST + "/*", worker)
-        page.goto(f"{base}/{site}/index.html")
-        page.evaluate("s => { localStorage.clear(); if (s) localStorage.setItem('cruise-decision-guide-v5', JSON.stringify(s)); }", stored)
-        page.goto(f"{base}/{site}/index.html{hash_}")
-        if ready:
-            page.wait_for_selector(ready)
-        return page, errs, sent
-
-    def pw_fits(page):
-        return page.evaluate("(() => { const d = document.getElementById('pwDialog'); return d.scrollWidth <= d.clientWidth; })()")
-
-    def pw_price(page):
-        return page.inner_text("#pwAmount") if page.query_selector("#pwAmount") else None
-
-    def worker_price(site, ship, code, guests, florida):
-        """The Worker's own number (tools/family-alerts/worker.js), or None without node."""
-        if not shutil.which("node"):
-            return None
-        d = os.path.join(site_root, site, "data")
-        fl = os.path.join(d, "florida.json")
-        out = subprocess.run(["node", os.path.join(REPO, "tools", "family-alerts", "test", "watched_price.mjs"), os.path.join(d, "prices.json"),
-                              fl if os.path.exists(fl) else "-", ship, code, str(guests), "1" if florida else "0"],
-                             capture_output=True, text=True, check=True)
-        return json.loads(out.stdout)
-
-    # 1. The Getaway card, 2 adults, Balcony: the window, the choices, the checks, the price, the request.
-    page, errs, sent = pw_open("ms_api")
-    same("Price watch: one button per cabin, right after Make Selection (two on the 8 night card)",
-         page.eval_on_selector_all("button[data-watch]", "els => els.map(e => [e.dataset.watch, e.textContent])"),
-         [["G", "Watch this price"], ["A", "Watch this price"], ["8G", "Watch the Getaway cabin price"], ["8A", "Watch the Aura cabin price"]])
-    page.click('button[data-watch="G"]')
-    check("Price watch: the window opens", page.is_visible("#pwDialog"))
-    code_g = page.evaluate("SELECTIONS.G.items[0][1].code")
-    text = page.inner_text("#pwDialog")
-    for want in ["Watch this price", "WHAT YOU'RE WATCHING: OPTION 1: 3 NIGHTS", "2 guests in the cabin. The price depends on how many guests there are, not their ages.",
-                 "Are you a Florida resident?", "It only decides which price is watched: NCL's Florida resident price or the website price.",
-                 "Answer the question above to see the price that will be watched.",
-                 "Email me when the price drops by at least this much per guest (dollars)", "With 2 guests, that's a drop of $40 or more for the cabin.",
-                 "Tell me when only a few cabins are left (fewer than 10 for 2 guests)", "Tell me if it sells out for 2 guests",
-                 "As soon as it happens (prices are checked twice a day)", "At most once a day, in the morning",
-                 "Watches end on Jun 11, 2027.", "Your email goes only to David's price watch list, never on this page or in the public repo.",
-                 "Nothing is watched until you open it, within 48 hours."]:
-        check(f"Price watch window: '{want[:60]}'", want.lower() in text.lower(), text[:300])
-    same("Price watch: the choices as the window opens ($20, both ticks, as soon as it happens)",
-         page.evaluate("[document.getElementById('pwDrop').value, document.getElementById('pwFew').checked, document.getElementById('pwSold').checked, document.querySelector('input[name=pwFreq]:checked').value]"), ["20", True, True, "now"])
-    same("Price watch: nothing chosen on the Florida question", page.eval_on_selector_all("input[name='pwFl']:checked", "els => els.length"), 0)
-    page.fill("#pwDrop", "")
-    page.click("#pwSend")
-    same("Price watch: the checks before sending", page.inner_text("#pwStatus"),
-         "Please fix these first:\nAnswer whether you're a Florida resident.\nEnter the drop per guest: a whole number of dollars from $1 to $1,000.\nEnter your email.")
-    check("Price watch: nothing sent before the checks pass", not sent)
-    page.fill("#pwDrop", "35")
-    same("Price watch: the drop note follows the amount", page.inner_text("#pwDropNote"), "With 2 guests, that's a drop of $70 or more for the cabin.")
-    page.check("input[name='pwFl'][value='no']")
-    want_g = cat(gw, code_g)["by_guests"]["2"]["cabin_total"]
-    same("Price watch, No: NCL's cabin price for 2 guests, and per guest", (pw_price(page), page.inner_text("#pwPerGuest").split(" per guest")[0], "website price" in page.inner_text("#pwPrice")),
-         (page_money(want_g), page_money(want_g / 2), True))
-    same("Price watch, No: the Worker's own rule gives the same number", worker_price("ms_api", "G", code_g, 2, False) in (None, want_g), True)
-    page.check("input[name='pwFl'][value='yes']")
-    same("Price watch, Yes without a Florida discount: the same price and the note", (pw_price(page), "NCL isn't offering a Florida resident discount on this cabin right now, so this is the website price. If NCL offers one, the lower price counts as a drop." in page.inner_text("#pwPrice")),
-         (page_money(want_g), True))
-    page.uncheck("#pwFew")
-    page.check("input[name='pwFreq'][value='daily']")
-    page.fill("#pwEmail", "watcher@example.com")
-    check("Price watch window: no sideways scrolling at 360 px", pw_fits(page) and wide(page) <= 360, wide(page))
-    if SHOTS:
-        page.screenshot(path=os.path.join(SHOTS, "price_watch.png"), full_page=True)
-    page.click("#pwSend")
-    page.wait_for_selector("#pwDialog .ms-status.ok")
-    same("Price watch: one request to the Worker", [x[0] for x in sent], ["/watch"])
-    same("Price watch: the request", sent[0][1] if sent else None,
-         {"option": "G", "ship": "G", "cabin": code_g, "guests": 2, "florida": True, "drop_pp": 35, "few": False, "sold_out": True, "frequency": "daily",
-          "email": "watcher@example.com", "page": f"{base}/ms_api/index.html", "turnstile": "test-token"})
-    check("Price watch: 'check your email'", "Almost done. Check your email (watcher@example.com) and open the link in it within 48 hours" in page.inner_text("#pwDialog"))
-    stored = page.evaluate("JSON.stringify(Object.assign({}, localStorage))")
-    check("Price watch: the email isn't saved in the browser", "watcher@example.com" not in stored, stored[:200])
-    page.click("#pwDialog [data-pw-close]")
-    page.wait_for_function("document.getElementById('pwDialog').innerHTML === ''", timeout=3000)
-    check("Price watch: closing clears the window", not page.is_visible("#pwDialog"))
-    check("Price watch: no script errors", not errs, errs[:3])
-    page.close()
-
-    # 2. 8 nights: one ship's cabin per watch; the Worker refuses with its own words.
-    def refuse(path, body):
-        return 400, {"ok": False, "error": "limit", "message": "This email address already has 10 price watches. Stop one first (the link is in every price watch email)."}
-    page, errs, sent = pw_open("ms_api", answers=refuse)
-    page.click('button[data-watch="8A"]')
-    code_a = page.evaluate("SELECTIONS['8'].items[1][1].code")
-    page.check("input[name='pwFl'][value='no']")
-    same("Price watch, 8 nights: the Aura cabin's own price", pw_price(page), page_money(cat(au, code_a)["by_guests"]["2"]["cabin_total"]))
-    text = page.inner_text("#pwDialog")
-    check("Price watch, 8 nights: the title and which cabin", "WHAT YOU'RE WATCHING: OPTION 3: 8 NIGHTS, THE AURA CABIN" in text.upper()
-          and "This watches the Aura cabin of the 8 night trip. The other ship's cabin has its own button." in text and "Norwegian Getaway" not in text, text[:300])
-    page.fill("#pwEmail", "watcher@example.com")
-    page.click("#pwSend")
-    page.wait_for_selector("#pwStatus.bad")
-    same("Price watch, 8 nights: option 8, the Aura cabin", {k: sent[0][1][k] for k in ("option", "ship", "cabin")} if sent else None, {"option": "8", "ship": "A", "cabin": code_a})
-    same("Price watch: the Worker's refusal is shown as it says", page.inner_text("#pwStatus"),
-         "This email address already has 10 price watches. Stop one first (the link is in every price watch email).")
-    errs = [e for e in errs if "status of 400" not in e]   # the stand-in's refusal itself
-    check("Price watch, 8 nights: no script errors", not errs, errs[:3])
-    page.close()
-    # A Guarantee cabin: no few left tick.
-    page, errs, sent = pw_open("ms_api", stored={"adults": 2, "kids": [], "type": "oceanview", "mode": "same", "pickG": "OX"})
-    page.click('button[data-watch="G"]')
-    if page.evaluate("SELECTIONS.G.items[0][1].guarantee"):
-        same("Price watch, Guarantee cabin: few left unticked and off, with the reason",
-             (page.is_checked("#pwFew"), page.is_disabled("#pwFew"), "Not for a Guarantee cabin: NCL doesn't show how many are left." in page.inner_text("#pwDialog")), (False, True, True))
-    page.close()
-
-    # 3. A Florida discount (Getaway BF $60 off per guest, guests 1 and 2), page and Worker agree.
-    page, errs, sent = pw_open("one", stored={"adults": 2, "kids": [10], "type": "balcony", "mode": "same", "pickG": "BF"})
-    page.click('button[data-watch="G"]')
-    page.check("input[name='pwFl'][value='yes']")
-    bf3 = cat(gw, "BF")["by_guests"]["3"]["cabin_total"]
-    same("Price watch, Florida Yes: the cabin's own discount on guests 1 and 2", pw_price(page), page_money(bf3 - 120))
-    same("Price watch, Florida Yes: the Worker's own rule gives the same number", worker_price("one", "G", "BF", 3, True) in (None, bf3 - 120), True)
-    check("Price watch, Florida Yes: no 'no discount' note", "isn't offering" not in page.inner_text("#pwPrice"))
-    page.check("input[name='pwFl'][value='no']")
-    same("Price watch, Florida No: the website price", pw_price(page), page_money(bf3))
-    page.fill("#pwEmail", "watcher@example.com")
-    page.click("#pwSend")
-    same("Price watch, no Worker address: says nothing was sent", page.inner_text("#pwStatus"),
-         "Everything is filled in, but the price watch isn't switched on yet, so nothing was sent.")
-    page.close()
-    page, errs, sent = pw_open("both", stored={"adults": 2, "kids": [10], "type": "balcony", "mode": "same", "pickG": "BF", "pickA": "B4"})
-    b4a = cat(au, "B4")["by_guests"]["3"]["cabin_total"]
-    for key, want, ship, code in [("8G", bf3 - 120, "G", "BF"), ("8A", b4a - 50, "A", "B4")]:
-        page.click(f'button[data-watch="{key}"]')
-        page.check("input[name='pwFl'][value='yes']")
-        same(f"Price watch, 8 nights, {ship} cabin with its Florida discount", pw_price(page), page_money(want))
-        same(f"Price watch, 8 nights, {ship} cabin: the Worker agrees", worker_price("both", ship, code, 3, True) in (None, round(want, 2)), True)
-        page.click("#pwDialog [data-pw-close]")
-    check("Price watch, Florida: no script errors", not errs, errs[:3])
-    page.close()
-
-    # 4. The links in the emails.
-    watches = []
-
-    def link_answers(path, body):
-        if path == "/confirm":
-            return (404, {"ok": False, "error": "gone", "message": "This link has expired or was already used. Start the watch again from the page if you still want it."}) if body["token"] != TOKEN \
-                else (200, {"ok": True, "already": False, "watch": {"id": "w1", "label": LABEL, "price": 878, "watched": 878, "first_price": 878, "confirmed": True,
-                                                                   "choices": ["an email when the price drops by at least $20 per guest ($40 for the cabin)", "at most one email a day, in the morning"]}})
-        if path == "/unsubscribe":
-            return 200, {"ok": True, "watch": {"id": "w1", "label": LABEL, "price": 850, "watched": 878, "first_price": 878, "confirmed": True}}
-        if body.get("stop") == "all":
-            watches.clear()
-        elif body.get("stop"):
-            watches[:] = [w for w in watches if w["id"] != body["stop"]]
-        return 200, {"ok": True, "watches": list(watches), "waiting": 1}
-
-    page, errs, sent = pw_open("ms_api", answers=link_answers, hash_=f"#confirm={TOKEN}", ready="#pwResult .ms-status")
-    text = page.inner_text("#pwDialog")
-    check("Link #confirm: 'Start your price watch' and the watch", "Start your price watch" in text and "Your price watch has started." in text
-          and "Norwegian Getaway, Jun 11 to Jun 14, 2027 (3 nights)\nCabin: Balcony, Decks 8 and 9 (BF)" in text and "Price watched: $878" in text
-          and "An email when the price drops by at least $20 per guest ($40 for the cabin)\nAt most one email a day, in the morning" in text, text[:600])
-    same("Link #confirm: the token goes to the Worker once", sent, [("/confirm", {"token": TOKEN})])
-    check("Link #confirm: the token is gone from the address bar", "#" not in page.url and TOKEN not in page.evaluate("location.href + history.state"), page.url)
-    check("Link #confirm: no sideways scrolling at 360 px", pw_fits(page) and wide(page) <= 360, wide(page))
-    if SHOTS:
-        page.screenshot(path=os.path.join(SHOTS, "price_watch_confirm.png"))
-    page.click("#pwDialog [data-pw-close]")
-    # A new link on the open page (hashchange): stop one watch.
-    page.evaluate(f"location.hash = '#unsubscribe={TOKEN}'")
-    page.wait_for_selector("#pwResult .ms-status")
-    text = page.inner_text("#pwDialog")
-    check("Link #unsubscribe: 'Stopped.' and the latest price", "Stop a price watch" in text and "Stopped. You won't get emails about this price any more." in text
-          and "Price watched: $878 (latest price $850)" in text, text[:400])
-    page.click("#pwDialog [data-pw-close]")
-    page.evaluate("location.hash = '#confirm=" + "Bad" + "x" * 40 + "'")
-    page.wait_for_selector("#pwResult .ms-status")
-    same("Link #confirm, used or expired: the Worker's words", page.inner_text("#pwResult"),
-         "This link has expired or was already used. Start the watch again from the page if you still want it.")
-    page.click("#pwDialog [data-pw-close]")
-    page.evaluate("location.hash = '#confirm=short'")
-    page.wait_for_timeout(200)
-    check("Link with a token that isn't one: nothing opens, nothing sent", not page.is_visible("#pwDialog") and len(sent) == 3, sent)
-    # Manage: two watches, stop one, then all.
-    watches[:] = [{"id": "w1", "label": LABEL, "price": 878, "watched": 878, "first_price": 878, "confirmed": True},
-                  {"id": "w2", "label": LABEL.replace("Option 1: 3 nights", "Option 2: 5 nights"), "price": 1500, "watched": 1500, "first_price": 1500, "confirmed": True}]
-    page.evaluate(f"location.hash = '#manage={TOKEN}'")
-    page.wait_for_selector("#pwResult .pw-watch")
-    text = page.inner_text("#pwDialog")
-    check("Link #manage: both watches, a stop button each, 'Stop all of them', one waiting", "Your price watches" in text and "2 price watches running for this email address:" in text
-          and text.count("Stop this watch") == 2 and "Stop all of them" in text and "1 watch is waiting for the link in its email" in text, text[:500])
-    page.click('button[data-pw-stop="w1"]')
-    page.wait_for_function("document.querySelectorAll('#pwResult .pw-watch').length === 1")
-    same("Link #manage: stop one", sent[-1], ("/manage", {"token": TOKEN, "stop": "w1"}))
-    check("Link #manage: one left, no 'Stop all' for one", "1 price watch running" in page.inner_text("#pwResult") and "Stop all" not in page.inner_text("#pwResult"))
-    watches.append({"id": "w3", "label": LABEL, "price": 900, "watched": 900, "first_price": 900, "confirmed": True})
-    page.click("#pwDialog [data-pw-close]")
-    page.evaluate(f"location.hash = '#manage={TOKEN}'")
-    page.wait_for_selector('button[data-pw-stop="all"]')
-    page.click('button[data-pw-stop="all"]')
-    page.wait_for_function("document.getElementById('pwResult').textContent.includes('no price watches running')")
-    same("Link #manage: stop all", sent[-1], ("/manage", {"token": TOKEN, "stop": "all"}))
-    check("Link #manage: no sideways scrolling at 360 px", pw_fits(page) and wide(page) <= 360, wide(page))
-    errs = [e for e in errs if "status of 404" not in e]   # the stand-in's answer to a used link
-    check("Links: no script errors", not errs, errs[:3])
-    page.close()
-    # Without the Worker's address.
-    page, errs, sent = pw_open("real", hash_=f"#manage={TOKEN}", ready="#pwResult .ms-status")
-    same("Link without the Worker's address: says so", page.inner_text("#pwResult"), "The price watch isn't switched on yet.")
-    page.close()
+        page.on("request", lambda r: calls.append(r.url) if "family-alerts" in r.url or r.method == "POST" else None)
+        page.goto(f"{base}/ms_api/index.html#{kind}={TOKEN}")
+        page.wait_for_selector("#pwResult")
+        same(f"Old #{kind}= link: alerts are off", (page.inner_text("#pwTitle"), page.inner_text("#pwResult")),
+             ("Price alerts are off", "Price alerts were turned off on Dec 11, 2026. You won't get any more alert emails, and nothing about your watches is kept."))
+        check(f"Old #{kind}= link: the token left the address bar", TOKEN not in page.url, page.url)
+        page.wait_for_timeout(300)
+        same(f"Old #{kind}= link: nothing sent to the Worker", calls, [])
+        if SHOTS and kind == "manage":
+            page.screenshot(path=os.path.join(SHOTS, "alerts_off_link.png"))
+        page.click("[data-pw-close]")
+        check(f"Old #{kind}= link: closes, no script errors", not page.is_visible("#pwDialog") and not errs, errs[:3])
+        page.close()
 
 
     # Option tiles (5.2.0): three on/off tiles, none selected on the first visit, the full card of
@@ -1479,8 +1361,11 @@ with sync_playwright() as pw:
     check("1 guest: a regular cabin labelled single occupancy", "Single occupancy price (includes NCL's single supplement)" in by_code.get("IF", ""), by_code.get("IF"))
     same("1 guest: the default Inside is the cheapest non-Guarantee cabin, solo included", page.inner_text('.card[data-option="G"] .cabin-line .cat-code'), "(IT)")
     it, iff, ix = one_total(sg, "IT"), one_total(sg, "IF"), one_total(sg, "IX")
-    same("1 guest: the comparison line (Getaway Inside, a cheaper Guarantee)", page.inner_text('.card[data-option="G"] .solo-line'),
-         f"Today a Solo Inside costs ${iff - it:,} less than a regular Inside for one guest. A Guarantee Inside is ${it - ix:,} less, but NCL picks the cabin location.")
+    # The Guarantee sentence only while the Guarantee Inside is cheaper than the Solo Inside (it was
+    # in the probe; NCL's Getaway Inside fares rose $20 on Dec 10, 2026, so today's copy may not be).
+    same("1 guest: the comparison line (Getaway Inside, the Guarantee sentence only when cheaper)", page.inner_text('.card[data-option="G"] .solo-line'),
+         f"Today a Solo Inside costs ${iff - it:,} less than a regular Inside for one guest."
+         + (f" A Guarantee Inside is ${it - ix:,} less, but NCL picks the cabin location." if ix < it else ""))
     same("1 guest: the Aura's Solo Inside is sold out", page.inner_text('.card[data-option="A"] .solo-line'), "Solo cabins of this type are sold out for 1 guest on the Aura.")
     same("1 guest: the total is the solo cabin plus Open Bar and Specialty Dining for 1 guest", money(page.inner_text('.card[data-option="G"] .price-total')), it)
     same("1 guest: 'Total to pay now for 1 guest' (prepay off), no per person line", (page.text_content('.card[data-option="G"] .price-label'), g_card.query_selector(".price-pp")),
@@ -1537,14 +1422,11 @@ with sync_playwright() as pw:
          (["Florida resident rate: not checked for 1 guest"], one_total(sg, "BF")))
     same("1 guest, Florida: no Florida line on the Aura (no 2 guest discount there)", [k for k, v in rows_of(page.query_selector('.card[data-option="A"]')) if "Florida" in k], [])
     check("1 guest, Florida: the switch text", page.inner_text("#flDesc").endswith("Florida resident prices are checked for 2 guests, so they aren't used for 1 guest."), page.inner_text("#flDesc"))
-    page.click('.card[data-option="G"] button[data-watch="G"]')
-    same("1 guest, price watch: no Florida question, the website price", (page.locator("input[name='pwFl']").count(), page.inner_text("#pwFlOne"), page.evaluate("PW.florida")),
-         (0, "Florida resident prices aren't checked for 1 guest, so the website price is watched.", False))
     check("1 guest, Florida: no script errors", not errs, errs[:3])
     page.close()
 
-    # 5. Make Selection at 1 guest (item 5): the Florida question, NCL's deposit for 1 guest with the
-    # 2-For-1 text (half of NCL's $100), the solo line, one guest, the request.
+    # 5. Make Selection at 1 guest (item 5): the Florida question, NCL's deposit for 1 guest (no
+    # 2-For-1 text since 6.0.0), the solo line, one guest, the request.
     S1 = {"adults": 1, "kids": [], "type": "inside", "mode": "same", "compare": ["G", "A", "8"]}
     page, errs, sent = ms_open("solo_api", stored=S1, offers=offers_file())
     page.click('button[data-select="G"]')
@@ -1556,13 +1438,15 @@ with sync_playwright() as pw:
     same("Make Selection, 1 guest: Yes still asks for guest 1's Florida address, and no note about the switch", (page.is_visible("#msAddr"), page.is_visible("#msFlNote")), (True, False))
     sg1 = next(x for x in sites["solo_api"]["sailings"] if x["id"].startswith("getaway"))
     hours = sg1["payment"]["solo_1_guest"]["due_hours"]
+    s1_dep = sg1["payment"]["standard_deposit_per_guest"]
     texts = choice_texts(page, "G")
     same("Make Selection, 1 guest: NCL's deposit for 1 guest, then one credit (Solo Inside isn't covered by DoubleUp)", [t.split("\n")[0] for t in texts],
-         [f"NCL's deposit: $50 for 1 guest, due within {hours} hours of booking", "One of David's CruiseNext credits: $250 toward the cruise, you pay David $125"])
-    check("Make Selection, 1 guest: NCL's 2-For-1 Deposits text ($50 is half of NCL's $100)", "Includes NCL's 2-For-1 Deposits offer: Lock-in this vacation today" in texts[0], texts[0])
+         [f"NCL's deposit: {page_money(s1_dep)} for 1 guest, due within {hours} hours of booking", "One of David's CruiseNext credits: $250 toward the cruise, you pay David $125"])
+    check("Make Selection, 1 guest: no 2-For-1 Deposits text", "2-For-1" not in page.inner_text("#msDialog"), texts[0])
     page.check("input[name='msDepG'][value='ncl']")
     total = money(page.inner_text('.card[data-option="G"] .price-total'))
-    same("Make Selection, 1 guest: deposit and balance", booking_rows(page, "G")[-2:], [("Deposit to NCL at booking", "$50"), ("Balance, due by Feb 11, 2027", page_money(total - 50))])
+    same("Make Selection, 1 guest: deposit and balance", booking_rows(page, "G")[-2:],
+         [("Deposit to NCL at booking", page_money(s1_dep)), (f"Balance, due by {fmt_iso(sg1['payment']['final_payment_due'])}", page_money(total - s1_dep))])
     same("Make Selection, 1 guest: one guest's details", (page.query_selector("#g0_first") is not None, page.query_selector("#g1_first") is None), (True, True))
     fill_guests(page, [None])
     page.fill("#msStreet", "1 Test Street"); page.fill("#msCity", "Miami"); page.fill("#msZip", "33101")
@@ -1571,21 +1455,19 @@ with sync_playwright() as pw:
     page.wait_for_selector("#msDialog .ms-status.ok")
     req = sent[-1]
     same("Make Selection, 1 guest: the request", (req["party"], req["florida"]["residents"], len(req["guests"]), req["bookings"][0]["category"],
-         req["bookings"][0]["ncl_deposit"]["rule"], req["bookings"][0]["ncl_deposit"]["offer"]), ({"adults": 1, "kid_ages": []}, True, 1, "IT", "for 1 guest", "2-For-1 Deposits"))
+         req["bookings"][0]["ncl_deposit"]["rule"], req["bookings"][0]["ncl_deposit"]["offer"], req["bookings"][0]["fare"]),
+         ({"adults": 1, "kid_ages": []}, True, 1, "IT", "for 1 guest", None, "early_advantage"))
     page.close()
-    # The 2-For-1 text only while NCL's 1 guest answer lists it and the deposit is half of $100; a deposit not confirmed is left to David.
-    for name, js, want in (("not listed at 1 guest", "G.payment.deposit_offer_1_guest = null", None),
-                           ("not half of $100", "G.payment.solo_1_guest.deposit = 100", None),
-                           ("not confirmed", "G.payment.standard_deposit_1_guest_ok = false", "NCL's deposit for 1 guest (David will confirm it)")):
+    # A deposit for 1 guest that isn't confirmed is left to David; an offer still listed by NCL is never shown (6.0.0).
+    for name, js, want in (("not confirmed", "G.payment.standard_deposit_1_guest_ok = false", "NCL's deposit for 1 guest (David will confirm it)"),
+                           ("with an old offer in the file", "G.payment.deposit_offer_1_guest = { title: '2-For-1 Deposits', description: 'x' }",
+                            f"NCL's deposit: {page_money(s1_dep)} for 1 guest")):
         page, errs, sent = ms_open("solo_api", stored=S1, offers=offers_file())
         page.evaluate(js)
         page.click('button[data-select="G"]')
         page.check("input[name='msFl'][value='no']")
         first = choice_texts(page, "G")[0]
-        if want:
-            same(f"Make Selection, 1 guest, deposit {name}", first.split("\n")[0], want)
-        else:
-            check(f"Make Selection, 1 guest, 2-For-1 text left out: {name}", "2-For-1" not in first and first.startswith("NCL's deposit: $50 for 1 guest"), first)
+        check(f"Make Selection, 1 guest, deposit {name}", first.startswith(want) and "2-For-1" not in first, first)
         page.close()
     # A Solo Balcony: DoubleUp covers Balcony, so two credits; The Haven at 1 guest: David confirms the deposit.
     page, errs, sent = ms_open("solo_api", stored=dict(S1, type="balcony"), offers=offers_file())
@@ -1602,33 +1484,21 @@ with sync_playwright() as pw:
     check("Make Selection, 1 guest: the window fits at 360 px, no script errors", dialog_fits(page) and not errs, errs[:3])
     page.close()
 
-    # 6. The price watch at 1 guest (item 6): no Florida question, florida false and guests 1 in the request.
-    page, errs, sent = pw_open("solo_api", stored=S1)
-    page.click('.card[data-option="G"] button[data-watch="G"]')
-    same("Price watch, 1 guest: the drop note for one guest", page.inner_text("#pwDropNote"), "With 1 guest, that's a drop of $20 or more for the cabin.")
-    page.fill("#pwEmail", "solo@example.com")
-    page.click("#pwSend")
-    page.wait_for_selector("#pwDialog .ms-status.ok")
-    body = [b for p_, b in sent if p_ == "/watch"][-1]
-    same("Price watch, 1 guest: the request", (body["guests"], body["florida"], body["cabin"]), (1, False, "IT"))
-    check("Price watch, 1 guest: no script errors", not errs, errs[:3])
-    page.close()
-
     # 7. 8 nights at 1 guest (item 7): Different cabins, a Solo Inside on the Getaway and a regular Balcony on the
-    # Aura; Make Selection has two bookings (the solo line only under the solo one), a watch button per ship.
+    # Aura; Make Selection has two bookings (the solo line only under the solo one).
     page, errs, sent = ms_open("solo_api", stored=dict(S1, mode="different", diffG="IT", diffA="BF", compare=["8"]), offers=offers_file())
-    same("8 nights, 1 guest: a watch button per ship", page.eval_on_selector_all('.card[data-option="8"] button[data-watch]', "els => els.map(e => e.dataset.watch)"), ["8G", "8A"])
     page.click('button[data-select="8"]')
     page.check("input[name='msFl'][value='no']")
     items = page.eval_on_selector_all("#msDialog .ms-item", "els => els.map(e => e.innerText)")
     same("8 nights, 1 guest: the solo line under the Getaway's Solo Inside only", ["A solo cabin can't add a second guest later." in t for t in items], [True, False])
+    sa1 = next(x for x in sites["solo_api"]["sailings"] if x["id"].startswith("aura"))
     same("8 nights, 1 guest: NCL's deposit for 1 guest on each booking", [choice_texts(page, k)[0].split(",")[0] for k in ("G", "A")],
-         ["NCL's deposit: $50 for 1 guest", "NCL's deposit: $50 for 1 guest"])
+         [f"NCL's deposit: {page_money(s1_dep)} for 1 guest", f"NCL's deposit: {page_money(sa1['payment']['standard_deposit_per_guest'])} for 1 guest"])
     page.check("input[name='msDepG'][value='ncl']")
     page.check("input[name='msDepA'][value='credit1']")
     eight = money(page.inner_text('.card[data-option="8"] .price-total'))
     tot = dict(page.evaluate("[...[...document.querySelectorAll('#msMath .ms-booking')].pop().querySelectorAll('.row')].map(r => [r.querySelector('.k').innerText, r.querySelector('.v').innerText])"))
-    same("8 nights, 1 guest: both bookings together (the 8 night Total, $50 to NCL, one credit)", (money(tot["Total"]), tot["Paid to NCL at booking"]), (eight, "$50"))
+    same("8 nights, 1 guest: both bookings together (the 8 night Total, the Getaway deposit to NCL, one credit)", (money(tot["Total"]), tot["Paid to NCL at booking"]), (eight, page_money(s1_dep)))
     check("8 nights, 1 guest: no script errors", not errs, errs[:3])
     page.close()
 

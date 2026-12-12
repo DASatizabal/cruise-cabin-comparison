@@ -1,6 +1,7 @@
 // Test helpers for the cruise-family-alerts Worker (node --test, no network, no NCL calls):
-// the Worker loaded from its file, a stand-in for D1 (node:sqlite in memory), and a stand-in
-// for every address the Worker may call (the published data files, Turnstile, the Apps Script).
+// the Worker loaded from its file, a stand-in for D1 (node:sqlite in memory, to show that nothing
+// is stored since 6.0.0), and a stand-in for every address the Worker may call (Turnstile, the
+// Apps Script; the published data files too, though the Worker no longer reads them).
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { createHash } from "node:crypto";
@@ -25,7 +26,7 @@ export async function loadWorker({ testOrigin } = {}) {
     if (!line.test(src)) throw new Error("TEST_ORIGIN line not found");
     src = src.replace(line, `const TEST_ORIGIN = ${JSON.stringify(testOrigin)};`);
   }
-  src += `\n// load ${++loads}\nexport const __t = { priceNow, evaluate, runChecks, readBooking, bookingText, easternDay, TEST_ORIGIN, END_DAY };\n`;
+  src += `\n// load ${++loads}\nexport const __t = { readBooking, bookingText, TEST_ORIGIN };\n`;
   return import("data:text/javascript;base64," + Buffer.from(src).toString("base64"));
 }
 

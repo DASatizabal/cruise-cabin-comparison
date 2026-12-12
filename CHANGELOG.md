@@ -2,6 +2,27 @@
 
 All notable changes to this project are listed here. Versions follow Semantic Versioning (MAJOR.MINOR.PATCH). The version in `index.html` (`APP_VERSION`) must match the newest entry below; `tools/check_release.py` enforces this.
 
+## [6.0.0] - 2026-12-12
+
+Alerts off, and NCL's new fares for bookings made on or after Dec 10, 2026. Everyone who was going has booked, so every alert this repo sends is turned off; the page stays for family who change their mind or are newly invited. Built on branch `claude/keen-fermi-0yy5us`; no new NCL calls (the daily jobs make the same calls as before). NOTES.md, "Alerts off and NCL's new fares (6.0.0)".
+
+### Removed
+- The family price watch: no "Watch this price" buttons, no watch window. A link from an old price watch email (`#confirm=`, `#unsubscribe=`, `#manage=`) only shows "Price alerts were turned off on Dec 11, 2026. ..." (the token leaves the address bar and is sent nowhere).
+- Family alerts Worker: `/watch`, `/confirm`, `/unsubscribe` and `/manage` answer that alerts are off (HTTP 410) and store nothing; the cron handler does nothing; the Worker no longer reads or writes D1 or the published data files. Cloudflare steps (remove both cron triggers, delete every stored watch): `tools/family-alerts/README.md`, "Turning the alerts off in Cloudflare". Few left, sold out and price drop emails all ended with it.
+- The CruiseNext offer issues: the refresh workflow no longer opens an issue (no `issues: write`). The daily CruiseNext page read stays (1 page load), because Make Selection still offers DoubleUp, TripleUp or QuadUp credits from `data/offers.json`.
+- Every "2-For-1 Deposits" text: NCL's deposit offers ended with its new fares on Dec 10, 2026 (NCL's answers since then list none). The page shows no deposit offer even if one is in the file, and the Worker no longer writes one in the emails.
+
+### Changed
+- "Early Advantage fare" under each card's Total, and a line at the top: "Prices are NCL's Early Advantage fare, for bookings made from Dec 10, 2026. NCL's Flexible fare costs more, but its deposit is refundable and it has no change fees before final payment." (NCL's answers name no fare; see NOTES.md for why the prices are read as Early Advantage.)
+- Make Selection: a "Fare" section asks "Which fare do you want?" for each booking (nothing selected, required): Flexible and Early Advantage, plus Essential on a Guarantee cabin (IX, OX, BX, MX); only Select once that ship's final payment date has passed. Flexible or Essential adds "The amounts below are NCL's Early Advantage fare. David will confirm the ... price with NCL before booking." Under the question, NCL's rules for that ship: the deposit per guest (from the daily data: $100 on the Getaway, $150 on the Aura; Suites and The Haven 10% of the fare), the final payment date and its days before sailing (Mar 28, 2027, 75 days; Mar 16, 2027, 90 days), the cancellation charges (50% from the day after final payment, 75% from 60 days and 100% from 30 days before sailing, with each ship's dates) and the change rules.
+- Make Selection: David's CruiseNext explainer ends with "A CruiseNext credit on an Early Advantage booking is forfeited if the booking is cancelled before final payment."
+- The booking request carries each booking's `fare`; the Worker checks it (Essential only on a Guarantee cabin, Select only after the final payment date) and both emails show it, with the CruiseNext line on an Early Advantage booking with a credit.
+
+### Tests
+- `tools/page_test.py`: deposits and final payment dates read from the data (they had aged with NCL's change on Dec 10), no 2-For-1 text, the fare question (Guarantee with Essential, Select after the final payment date, 8 nights one per booking), the rules with each ship's dates, the fare in the request, the labels, no watch buttons, the old email links. The price watch checks are gone, with `tools/family-alerts/test/watched_price.mjs`.
+- Worker tests: the alerts off answers and the cron handler, the fare in both emails and its refusals, no deposit offer in the emails; the price watch tests are gone.
+- `tools/test_tools.py`: `schema5` uses the file's own per guest deposit for 1 guest; the refresh workflow has no issue step and no `issues: write`.
+
 ## [5.5.0] - 2026-11-17
 
 Who's coming: the family tree at the top of the page, above the hero, colored by who is going. Built on branch `family-tree-5.5.0`; no NCL calls. NOTES.md, "Who's coming".
