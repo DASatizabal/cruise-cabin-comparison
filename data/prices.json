@@ -1,6 +1,6 @@
 {
  "schema_version": 5,
- "saved_at": "2026-12-12T10:17:03Z",
+ "saved_at": "2026-12-13T05:46:15Z",
  "source": "NCL vacation-builder API (stateroom-types-availability and price-summary)",
  "guest_counts": [
   1,
@@ -15,14 +15,14 @@
    "child_per_day": 40.0,
    "rules": "21 and over pay the adult rate; guests 1 and 2 aged 3 to 20 pay the child rate; 2 and under are not eligible; under 21 in position 3 or later do not get it and are not charged. Includes prepaid service charges.",
    "source": "https://www.ncl.com/cruise-deals/promotion-terms",
-   "checked_at": "2026-12-12"
+   "checked_at": "2026-12-13"
   },
   "open_bar": {
    "per_day_2_to_5_nights": 32.0,
    "per_day_6_plus_nights": 28.5,
    "soda_per_day": 12.5,
    "source": "https://www.ncl.com/cruise-deals/promotion-terms",
-   "checked_at": "2026-12-12"
+   "checked_at": "2026-12-13"
   },
   "service_charge": {
    "suite_haven_per_night": 25.0,
@@ -33,7 +33,7 @@
     "HAVEN"
    ],
    "source": "https://www.ncl.com/faq/what-is-ncl-onboard-service-charge",
-   "checked_at": "2026-12-12"
+   "checked_at": "2026-12-13"
   }
  },
  "rate_warnings": [],
@@ -45,7 +45,7 @@
   ],
   "source": "https://www.ncl.com/terms#payment-deposit-schedule",
   "percent_of_fare": 10,
-  "confirmed_on": "2026-12-12",
+  "confirmed_on": "2026-12-13",
   "confirmed_by": "aura-2027-06-14 H6 at 5 guests",
   "one_guest_confirmed_on": null
  },
@@ -385,43 +385,43 @@
     ],
     "duration": 3,
     "sail_start": "2027-06-11T00:00:00",
-    "checked_at": "2026-12-12T10:15:44Z"
+    "checked_at": "2026-12-13T05:44:31Z"
    },
    "depart": "2027-06-11",
    "return": "2027-06-14",
    "nights": 3,
    "url": "https://www.ncl.com/cruises/GETAWAY3MIANPINASMIA",
    "source": "NCL vacation-builder API",
-   "saved_at": "2026-12-12",
+   "saved_at": "2026-12-13",
    "party_sizes": {
     "1": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:15:44Z",
+     "as_of": "2026-12-13T05:44:31Z",
      "why": null
     },
     "2": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:15:44Z",
+     "as_of": "2026-12-13T05:44:31Z",
      "why": null
     },
     "3": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:15:44Z",
+     "as_of": "2026-12-13T05:44:31Z",
      "why": null
     },
     "4": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:15:44Z",
+     "as_of": "2026-12-13T05:44:31Z",
      "why": null
     },
     "5": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:15:44Z",
+     "as_of": "2026-12-13T05:44:31Z",
      "why": null
     }
    },
@@ -433,14 +433,14 @@
      "soda_under_21_position_2": 37.5,
      "under_21_position_3_plus": 0,
      "source": "NCL price-summary (age test)",
-     "checked_at": "2026-12-12"
+     "checked_at": "2026-12-13"
     },
     "specialty_dining": {
      "title": "Specialty Dining - 1 Meal",
      "per_guest": 20,
      "under_13": 0,
      "source": "NCL price-summary (age test)",
-     "checked_at": "2026-12-12"
+     "checked_at": "2026-12-13"
     }
    },
    "kids_sail_free": null,
@@ -478,46 +478,46 @@
     "source": "NCL price-summary paymentOptions",
     "final_payment_due": "2027-03-28",
     "standard_deposit_per_guest": 100.0,
-    "standard_deposit_checked_at": "2026-12-12",
+    "standard_deposit_checked_at": "2026-12-13",
     "by_guests": {
      "1": {
       "deposit": 100.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 90,
-      "as_of": "2026-12-12T10:15:44Z",
+      "due_hours": 95,
+      "as_of": "2026-12-13T05:44:31Z",
       "why": null
      },
      "2": {
       "deposit": 200.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 90,
-      "as_of": "2026-12-12T10:15:44Z",
+      "due_hours": 95,
+      "as_of": "2026-12-13T05:44:31Z",
       "why": null
      },
      "3": {
       "deposit": 300.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 90,
-      "as_of": "2026-12-12T10:15:44Z",
+      "due_hours": 95,
+      "as_of": "2026-12-13T05:44:31Z",
       "why": null
      },
      "4": {
       "deposit": 400.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 90,
-      "as_of": "2026-12-12T10:15:44Z",
+      "due_hours": 95,
+      "as_of": "2026-12-13T05:44:31Z",
       "why": null
      },
      "5": {
       "deposit": 500.0,
       "deposit_type": "OCEANVIEW",
       "deposit_category": "O5",
-      "due_hours": 90,
-      "as_of": "2026-12-12T10:15:44Z",
+      "due_hours": 95,
+      "as_of": "2026-12-13T05:44:31Z",
       "why": null
      }
     },
@@ -526,8 +526,8 @@
      "deposit": 100.0,
      "deposit_type": "INSIDE",
      "deposit_category": "IT",
-     "due_hours": 90,
-     "as_of": "2026-12-12T10:15:44Z",
+     "due_hours": 95,
+     "as_of": "2026-12-13T05:44:31Z",
      "why": null
     },
     "standard_deposit_1_guest_ok": true,
@@ -539,7 +539,7 @@
     "matching": 32,
     "all_match": true,
     "ncl_fare_line": "50% Off All Cruises",
-    "as_of": "2026-12-12T10:15:44Z"
+    "as_of": "2026-12-13T05:44:31Z"
    },
    "price_summaries": [
     {
@@ -569,7 +569,7 @@
      },
      "grand_total": 644,
      "deposit": 100.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     },
@@ -582,7 +582,7 @@
      "fare_per_guest": [
       359
      ],
-     "fare_title": "Solo Inside",
+     "fare_title": "50% Off All Cruises",
      "taxes_per_guest": [
       150
      ],
@@ -600,7 +600,7 @@
      },
      "grand_total": 625,
      "deposit": 100.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-28",
      "kind": "solo"
     },
@@ -635,7 +635,7 @@
      },
      "grand_total": 910,
      "deposit": 200.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     },
@@ -674,7 +674,7 @@
      },
      "grand_total": 1325,
      "deposit": 300.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     },
@@ -717,7 +717,7 @@
      },
      "grand_total": 1740,
      "deposit": 400.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     },
@@ -764,7 +764,7 @@
      },
      "grand_total": 2465,
      "deposit": 500.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-28",
      "kind": "regular"
     }
@@ -2656,43 +2656,43 @@
     ],
     "duration": 5,
     "sail_start": "2027-06-14T00:00:00",
-    "checked_at": "2026-12-12T10:16:15Z"
+    "checked_at": "2026-12-13T05:45:25Z"
    },
    "depart": "2027-06-14",
    "return": "2027-06-19",
    "nights": 5,
    "url": "https://www.ncl.com/cruises/AURA5MIAPOPNPIMIA",
    "source": "NCL vacation-builder API",
-   "saved_at": "2026-12-12",
+   "saved_at": "2026-12-13",
    "party_sizes": {
     "1": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:16:15Z",
+     "as_of": "2026-12-13T05:45:25Z",
      "why": null
     },
     "2": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:16:15Z",
+     "as_of": "2026-12-13T05:45:25Z",
      "why": null
     },
     "3": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:16:15Z",
+     "as_of": "2026-12-13T05:45:25Z",
      "why": null
     },
     "4": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:16:15Z",
+     "as_of": "2026-12-13T05:45:25Z",
      "why": null
     },
     "5": {
      "updated": true,
      "checked": true,
-     "as_of": "2026-12-12T10:16:15Z",
+     "as_of": "2026-12-13T05:45:25Z",
      "why": null
     }
    },
@@ -2704,14 +2704,14 @@
      "soda_under_21_position_2": 62.5,
      "under_21_position_3_plus": 0,
      "source": "NCL price-summary (age test)",
-     "checked_at": "2026-12-12"
+     "checked_at": "2026-12-13"
     },
     "specialty_dining": {
      "title": "Specialty Dining - 2 Meals",
      "per_guest": 40,
      "under_13": 0,
      "source": "NCL price-summary (age test)",
-     "checked_at": "2026-12-12"
+     "checked_at": "2026-12-13"
     }
    },
    "kids_sail_free": null,
@@ -2757,38 +2757,38 @@
     "source": "NCL price-summary paymentOptions",
     "final_payment_due": "2027-03-16",
     "standard_deposit_per_guest": 150.0,
-    "standard_deposit_checked_at": "2026-12-12",
+    "standard_deposit_checked_at": "2026-12-13",
     "by_guests": {
      "1": {
       "deposit": 150.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 90,
-      "as_of": "2026-12-12T10:16:15Z",
+      "due_hours": 95,
+      "as_of": "2026-12-13T05:45:25Z",
       "why": null
      },
      "2": {
       "deposit": 300.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 90,
-      "as_of": "2026-12-12T10:16:15Z",
+      "due_hours": 95,
+      "as_of": "2026-12-13T05:45:25Z",
       "why": null
      },
      "3": {
       "deposit": 450.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 90,
-      "as_of": "2026-12-12T10:16:15Z",
+      "due_hours": 95,
+      "as_of": "2026-12-13T05:45:25Z",
       "why": null
      },
      "4": {
       "deposit": 600.0,
       "deposit_type": "INSIDE",
       "deposit_category": "IX",
-      "due_hours": 90,
-      "as_of": "2026-12-12T10:16:15Z",
+      "due_hours": 95,
+      "as_of": "2026-12-13T05:45:25Z",
       "why": null
      },
      "5": {
@@ -2796,7 +2796,7 @@
       "deposit_type": "HAVEN",
       "deposit_category": "H6",
       "due_hours": 23,
-      "as_of": "2026-12-12T10:16:15Z",
+      "as_of": "2026-12-13T05:45:25Z",
       "why": null
      }
     },
@@ -2805,8 +2805,8 @@
      "deposit": 150.0,
      "deposit_type": "STUDIO",
      "deposit_category": "T1",
-     "due_hours": 90,
-     "as_of": "2026-12-12T10:16:15Z",
+     "due_hours": 95,
+     "as_of": "2026-12-13T05:45:25Z",
      "why": null
     },
     "standard_deposit_1_guest_ok": true,
@@ -2818,7 +2818,7 @@
     "matching": 32,
     "all_match": true,
     "ncl_fare_line": "50% Off All Cruises",
-    "as_of": "2026-12-12T10:16:15Z"
+    "as_of": "2026-12-13T05:45:25Z"
    },
    "price_summaries": [
     {
@@ -2848,7 +2848,7 @@
      },
      "grand_total": 2158,
      "deposit": 150.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-16",
      "kind": "regular"
     },
@@ -2879,7 +2879,7 @@
      },
      "grand_total": 2059,
      "deposit": 150.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-16",
      "kind": "solo"
     },
@@ -2914,7 +2914,7 @@
      },
      "grand_total": 2518,
      "deposit": 300.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-16",
      "kind": "regular"
     },
@@ -2953,7 +2953,7 @@
      },
      "grand_total": 3627,
      "deposit": 450.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-16",
      "kind": "regular"
     },
@@ -2996,7 +2996,7 @@
      },
      "grand_total": 4736,
      "deposit": 600.0,
-     "deposit_due_hours": 90,
+     "deposit_due_hours": 95,
      "final_payment_due": "2027-03-16",
      "kind": "regular"
     },
