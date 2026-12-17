@@ -1,7 +1,7 @@
 {
  "schema_version": 2,
- "saved_at": "2026-12-16T07:11:10Z",
- "checked_on": "2026-12-16",
+ "saved_at": "2026-12-17T10:20:57Z",
+ "checked_on": "2026-12-17",
  "source": "https://www.ncl.com/cruise-deals/cruisenext",
  "read_ok": true,
  "warnings": [],
@@ -19,7 +19,7 @@
   ],
   "min_days": 90,
   "min_months": null,
-  "read_on": "2026-12-16",
+  "read_on": "2026-12-17",
   "since": "2026-12-05"
  },
  "last_change": {
