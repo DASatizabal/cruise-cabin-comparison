@@ -1,13 +1,13 @@
 {
  "schema_version": 1,
- "saved_at": "2026-12-29T10:22:38Z",
- "mode": "light",
- "mode_reason": "last full sweep was 2 day(s) ago",
- "last_full_sweep": "2026-12-27T10:22:24Z",
- "prices_saved_at": "2026-12-29T10:22:29Z",
+ "saved_at": "2026-12-30T10:22:27Z",
+ "mode": "full",
+ "mode_reason": "last full sweep was 3 days ago",
+ "last_full_sweep": "2026-12-30T10:22:27Z",
+ "prices_saved_at": "2026-12-30T10:22:19Z",
  "pause_seconds": 3,
- "calls": 65,
- "rechecked": 53,
+ "calls": 141,
+ "rechecked": 141,
  "unreliable": [
   {
    "sailing": "getaway-2027-06-11",
@@ -94,12 +94,6 @@
    "why": "subtraction gave {'Forward': 0, 'Mid': 0}"
   },
   {
-   "sailing": "getaway-2027-06-11",
-   "category": "H3",
-   "guests": "4",
-   "why": "subtraction gave {'Aft': -12, 'Forward': -20}"
-  },
-  {
    "sailing": "aura-2027-06-14",
    "category": "IF",
    "guests": "2",
@@ -175,7 +169,7 @@
       "cabins_left": 46,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -193,26 +187,26 @@
       "cabins_left": 84,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 84,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 33,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": null,
       "reliable": false,
       "why": "subtraction gave {'Aft': 0, 'Forward': 0, 'Mid': 0}",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -229,26 +223,26 @@
       "cabins_left": 28,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 28,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 1,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": null,
       "reliable": false,
       "why": "subtraction gave {'Aft': 0, 'Forward': 0, 'Mid': 0}",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -264,29 +258,29 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 81,
+      "cabins_left": 80,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 81,
+      "cabins_left": 80,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 27,
+      "cabins_left": 26,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 13,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -303,23 +297,23 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 74,
+      "cabins_left": 73,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 74,
+      "cabins_left": 73,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 64,
+      "cabins_left": 63,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -339,26 +333,26 @@
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: OB",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: OB",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 84,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 84,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -376,7 +370,7 @@
       "cabins_left": 11,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -391,17 +385,17 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 61,
+      "cabins_left": 60,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 61,
+      "cabins_left": 60,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -421,14 +415,14 @@
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: BB",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: BB",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -445,32 +439,32 @@
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: BB",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: BB",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: MA",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: BF",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "5": {
-      "cabins_left": 32,
+      "cabins_left": 31,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -487,26 +481,26 @@
       "cabins_left": 4,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 4,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: MA",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 4,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -522,7 +516,7 @@
       "cabins_left": 4,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -538,29 +532,29 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 116,
+      "cabins_left": 110,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 116,
+      "cabins_left": 110,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 113,
+      "cabins_left": 108,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
-      "cabins_left": 54,
+      "cabins_left": 52,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -579,26 +573,26 @@
       "cabins_left": 230,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 230,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 183,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 58,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -615,29 +609,29 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 304,
+      "cabins_left": 292,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 304,
+      "cabins_left": 292,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 227,
+      "cabins_left": 223,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
-      "cabins_left": 61,
+      "cabins_left": 59,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -656,26 +650,26 @@
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: MA",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: MA",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 82,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: O4",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -691,26 +685,26 @@
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: O4",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: O4",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 12,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: MA",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -731,20 +725,20 @@
       "cabins_left": 29,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 29,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 25,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -759,10 +753,10 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 13,
+      "cabins_left": 12,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -779,26 +773,26 @@
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: BA",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: BA",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 26,
+      "cabins_left": 23,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": null,
       "reliable": false,
       "why": "subtraction gave {'Forward': 0, 'Mid': 0}",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -818,26 +812,26 @@
       "cabins_left": 110,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 110,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 100,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 1,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -858,26 +852,26 @@
       "cabins_left": 65,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 65,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 65,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 65,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -893,26 +887,26 @@
       "cabins_left": 19,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 19,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 19,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 10,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -928,14 +922,14 @@
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -951,14 +945,14 @@
       "cabins_left": 15,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 15,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -978,20 +972,20 @@
       "cabins_left": 10,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 10,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 10,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1008,20 +1002,20 @@
       "cabins_left": 17,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 17,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 16,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1040,26 +1034,26 @@
       "cabins_left": 8,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 8,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 8,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 8,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1076,26 +1070,26 @@
       "cabins_left": 4,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 4,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 4,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 4,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1112,32 +1106,32 @@
       "cabins_left": 20,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 20,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 20,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 20,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "5": {
       "cabins_left": 20,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1153,26 +1147,26 @@
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
-      "cabins_left": null,
-      "reliable": false,
-      "why": "subtraction gave {'Aft': -12, 'Forward': -20}",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "cabins_left": 2,
+      "reliable": true,
+      "why": null,
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1188,26 +1182,26 @@
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
-      "cabins_left": 36,
+      "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    }
@@ -1226,7 +1220,7 @@
       "cabins_left": 33,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1238,14 +1232,14 @@
       "cabins_left": null,
       "reliable": false,
       "why": "subtraction gave {'Forward': 0, 'Mid': 0}",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "subtraction gave {'Forward': 0, 'Mid': 0}",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1261,17 +1255,17 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 114,
+      "cabins_left": 113,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 114,
+      "cabins_left": 113,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1289,17 +1283,17 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 93,
+      "cabins_left": 90,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 93,
+      "cabins_left": 90,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1324,26 +1318,26 @@
       "cabins_left": 57,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 57,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 57,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 57,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1359,7 +1353,7 @@
       "cabins_left": 1,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1372,17 +1366,17 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 47,
+      "cabins_left": 45,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 47,
+      "cabins_left": 45,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1398,20 +1392,20 @@
       "cabins_left": 25,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 25,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": null,
       "reliable": false,
       "why": "subtraction gave {'Mid': 0}",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1424,29 +1418,29 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 23,
+      "cabins_left": 22,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 23,
+      "cabins_left": 22,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 23,
+      "cabins_left": 22,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
-      "cabins_left": 23,
+      "cabins_left": 22,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1461,17 +1455,17 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 68,
+      "cabins_left": 69,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 68,
+      "cabins_left": 69,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1487,23 +1481,23 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 236,
+      "cabins_left": 234,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 236,
+      "cabins_left": 234,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 24,
+      "cabins_left": 23,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1524,23 +1518,23 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 257,
+      "cabins_left": 254,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 257,
+      "cabins_left": 254,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 36,
+      "cabins_left": 35,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1561,29 +1555,64 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 130,
+      "cabins_left": 128,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 130,
+      "cabins_left": 128,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 130,
+      "cabins_left": 128,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
-      "cabins_left": 130,
+      "cabins_left": 128,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
+     }
+    }
+   },
+   "B1": {
+    "open_decks": [
+     9
+    ],
+    "open_locations": [
+     "aft"
+    ],
+    "by_guests": {
+     "1": {
+      "cabins_left": 1,
+      "reliable": true,
+      "why": null,
+      "checked_at": "2026-12-30T10:22:27Z",
+      "same_as": "2"
+     },
+     "2": {
+      "cabins_left": 1,
+      "reliable": true,
+      "why": null,
+      "checked_at": "2026-12-30T10:22:27Z"
+     },
+     "3": {
+      "cabins_left": 1,
+      "reliable": true,
+      "why": null,
+      "checked_at": "2026-12-30T10:22:27Z"
+     },
+     "4": {
+      "cabins_left": 1,
+      "reliable": true,
+      "why": null,
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1601,14 +1630,14 @@
       "cabins_left": 6,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 6,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1625,14 +1654,14 @@
       "cabins_left": 6,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 6,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1650,26 +1679,26 @@
       "cabins_left": 9,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 9,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 9,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 9,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1689,33 +1718,32 @@
       "cabins_left": 8,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 8,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 7,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 5,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
    "SL": {
     "open_decks": [
-     9,
-     12
+     9
     ],
     "open_locations": [
      "forward"
@@ -1725,26 +1753,14 @@
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: MA",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "call returned other cabin types: MA",
-      "checked_at": "2026-12-27T10:22:24Z"
-     },
-     "3": {
-      "cabins_left": 1,
-      "reliable": true,
-      "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
-     },
-     "4": {
-      "cabins_left": 1,
-      "reliable": true,
-      "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1762,26 +1778,26 @@
       "cabins_left": 5,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 5,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 5,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 5,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1797,20 +1813,21 @@
       "cabins_left": 1,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 1,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
    "SJ": {
     "open_decks": [
      9,
+     10,
      16
     ],
     "open_locations": [
@@ -1818,29 +1835,29 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 2,
+      "cabins_left": 3,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 2,
+      "cabins_left": 3,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
-      "cabins_left": 2,
+      "cabins_left": 3,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
-      "cabins_left": 2,
+      "cabins_left": 3,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1857,26 +1874,26 @@
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 2,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1892,26 +1909,26 @@
       "cabins_left": 1,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 1,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 1,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 1,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1929,23 +1946,23 @@
     ],
     "by_guests": {
      "1": {
-      "cabins_left": 40,
+      "cabins_left": 41,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
-      "cabins_left": 40,
+      "cabins_left": 41,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 23,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -1962,26 +1979,26 @@
       "cabins_left": 14,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 14,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 14,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 14,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -2000,32 +2017,32 @@
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "5": {
       "cabins_left": 28,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -2041,14 +2058,14 @@
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -2064,26 +2081,26 @@
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": null,
       "reliable": false,
       "why": "ties in price with another category",
-      "checked_at": "2026-12-27T10:22:24Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    },
@@ -2100,26 +2117,26 @@
       "cabins_left": 3,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z",
+      "checked_at": "2026-12-30T10:22:27Z",
       "same_as": "2"
      },
      "2": {
       "cabins_left": 3,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "3": {
       "cabins_left": 3,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      },
      "4": {
       "cabins_left": 3,
       "reliable": true,
       "why": null,
-      "checked_at": "2026-12-29T10:22:38Z"
+      "checked_at": "2026-12-30T10:22:27Z"
      }
     }
    }
